@@ -1149,6 +1149,7 @@ footer .discl{
 html[data-reading="large"] .card .term{font-size:22px}
 html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
 </style>
+<link rel="stylesheet" href="assets/street-directions.css?v=20261204">
 </head>
 <body>
 
@@ -1229,6 +1230,20 @@ html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
       <p>現在の京都中心部の位置関係をベースに、地名や名所にまつわる京ことばを重ねて眺められる地図です。気になる札を押すと、その場所にまつわるフレーズが開きます。</p>
       <span class="map-note">デフォルメした概略地図です</span>
     </div>
+    <section class="street-directions" id="street-directions" aria-labelledby="street-title" hidden>
+      <div class="street-head">
+        <div>
+          <h3 id="street-title" data-street-copy="title">ことはと住所を読む</h3>
+          <p data-street-copy="intro">京都の実際の住所を読んで、交差点から進む方向を選びます。全4問。</p>
+        </div>
+        <div class="street-languages" role="group" aria-label="クイズの言語">
+          <button type="button" lang="ja" aria-pressed="true" data-street-language="ja">日本語</button>
+          <button type="button" lang="en" aria-pressed="false" data-street-language="en">English</button>
+        </div>
+      </div>
+      <button class="street-button" type="button" data-street-action="toggle" aria-expanded="false" aria-controls="street-questions">道案内を練習する</button>
+      <div id="street-questions" hidden></div>
+    </section>
     <div class="rakuchu-map">
       <div class="map-canvas" id="mapCanvas" aria-label="洛中地図のフレーズピン">
         <img src="assets/map/rakuchu-map-current-pop.png" alt="" loading="lazy">
@@ -1309,6 +1324,7 @@ let quizState = null;
 
 function viewFromHash(){
   const v=location.hash.replace("#","");
+  if(v==="map-en") return "map";
   return ["dict","map","quiz"].includes(v) ? v : "dict";
 }
 function setView(view,updateHash=true){
@@ -1321,7 +1337,8 @@ function setView(view,updateHash=true){
   if(activeView==="map") renderMap();
   if(activeView==="quiz" && !quizState) startQuiz();
   if(updateHash){
-    const next=view==="dict" ? location.pathname + location.search : `#${view}`;
+    const next=view==="dict" ? location.pathname + location.search
+      : view==="map" && location.hash==="#map-en" ? "#map-en" : `#${view}`;
     history.pushState(null,"",next);
   }
 }
@@ -1919,5 +1936,6 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
 render();
 setView(viewFromHash(),false);
 </script>
+<script src="assets/street-directions.js?v=20261204" defer></script>
 </body>
 </html>
