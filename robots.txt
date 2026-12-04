@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mikan-koko.github.io/kyofreeze/sitemap.xml
+Sitemap: https://studio8080.github.io/kyofreeze/sitemap.xml

@@ -1132,6 +1132,23 @@ footer .discl{
   .quiz-option{font-size:13px}
 }
 </style>
+<style>
+.header-actions{display:flex;align-items:center;flex:none;gap:8px;margin-left:auto}
+.header-settings{flex:none;width:44px;height:44px;padding:0;font-size:22px;line-height:1}
+.site-settings{width:min(420px,calc(100% - 32px));padding:22px;border:1px solid #D4B58E;
+  border-radius:18px;background:#FFF9EE;color:#302638;box-shadow:0 18px 54px #241A2650}
+.site-settings::backdrop{background:#26233A60}
+.site-settings-head,.site-settings-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.site-settings-head{justify-content:space-between;margin-bottom:16px}
+.site-settings-head h2{margin:0;font-size:22px}
+.site-settings button{min-height:44px;border:1px solid #D4B58E;border-radius:8px;
+  background:#FFFDF8;color:#60372E;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer}
+.site-settings label{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:12px}
+.site-settings input{width:19px;height:19px;accent-color:#843E3D}
+.header-settings:focus-visible,.site-settings :focus-visible{outline:2px solid #843E3D;outline-offset:3px}
+html[data-reading="large"] .card .term{font-size:22px}
+html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
+</style>
 </head>
 <body>
 
@@ -1147,11 +1164,27 @@ footer .discl{
       <span>直訳と意訳で、</span>
       <span>京の空気をめくる</span>
     </div>
-    <button class="share-site-btn header-share" id="shareSite" type="button">この辞典を共有</button>
+    <div class="header-actions">
+      <button class="share-site-btn header-share" id="shareSite" type="button" aria-label="この辞典を共有">共有</button>
+      <button class="share-site-btn header-settings" id="openSettings" type="button" aria-label="設定"
+        aria-haspopup="dialog" aria-controls="siteSettings"><span aria-hidden="true">⚙︎</span></button>
+    </div>
   </div>
 </header>
 
 <main class="wrap">
+  <dialog class="site-settings" id="siteSettings" aria-labelledby="settingsTitle">
+    <div class="site-settings-head">
+      <h2 id="settingsTitle">設定</h2>
+      <form method="dialog"><button type="submit" autofocus>閉じる</button></form>
+    </div>
+    <nav class="site-settings-links" aria-label="ページを開く">
+      <button type="button" data-settings-view="dict">辞典カード</button>
+      <button type="button" data-settings-view="map">洛中地図</button>
+      <button type="button" data-settings-view="quiz">はんなり検定</button>
+    </nav>
+    <label><input type="checkbox" id="largeReading">辞典カードの文字を大きくする</label>
+  </dialog>
   <section class="hero">
     <div class="kicker">Kyoto Dialect, Decoded</div>
     <div class="hero-art">
@@ -1234,7 +1267,7 @@ footer .discl{
       ※ 本アプリの「意訳」は、京ことばや京都ローカル表現に含まれるニュアンスをユーモアを交えて表現したものです。すべての京都の方が同じ意図で使うわけではありません。京ことばの奥ゆかしさを楽しむための読み物としてお使いください。
     </div>
     京ふれーず ～洛中リアル・京ことば辞典～ — 京ことばを、直訳と意訳で。<br>
-    <a href="privacy.html">プライバシーポリシー</a><br>
+    <a href="support.html">サポート</a> · <a href="privacy.html">プライバシーポリシー</a> · <a href="terms.html">利用規約</a><br>
     <div class="copy">© 2026 京ふれーず</div>
   </div>
 </footer>
@@ -1293,6 +1326,31 @@ function setView(view,updateHash=true){
   }
 }
 viewBtns.forEach(btn=>btn.addEventListener("click",()=>setView(btn.dataset.view)));
+const siteSettings = document.getElementById("siteSettings");
+const largeReading = document.getElementById("largeReading");
+const readingPreference = "kyofreeze-large-reading";
+document.getElementById("openSettings").addEventListener("click",()=>siteSettings.showModal());
+siteSettings.querySelectorAll("[data-settings-view]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    const view = button.dataset.settingsView;
+    setView(view);
+    siteSettings.close();
+    document.querySelector(`button[data-view="${view}"]`)?.focus();
+  });
+});
+function applyReadingSize(){
+  document.documentElement.dataset.reading = largeReading.checked ? "large" : "standard";
+}
+try {
+  largeReading.checked = localStorage.getItem(readingPreference) === "1";
+} catch {}
+applyReadingSize();
+largeReading.addEventListener("change",()=>{
+  applyReadingSize();
+  try {
+    localStorage.setItem(readingPreference,largeReading.checked ? "1" : "0");
+  } catch {}
+});
 window.addEventListener("hashchange",()=>setView(viewFromHash(),false));
 
 /* ------- tabs ------- */
