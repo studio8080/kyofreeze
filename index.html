@@ -1150,6 +1150,12 @@ html[data-reading="large"] .card .term{font-size:22px}
 html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
 </style>
 <link rel="stylesheet" href="assets/street-directions.css?v=20261204">
+<style>
+.guide-entry { display:flex; align-items:center; justify-content:space-between; gap:8px 16px; flex-wrap:wrap; margin-bottom:10px; }
+.guide-entry .kicker { margin-bottom:0; }
+.travel-link { display:inline-flex; min-height:44px; align-items:center; padding:5px 12px; border:1px solid #937354; border-radius:10px; color:#3c4438; background:#fff9eb; font-weight:800; text-decoration:underline; text-underline-offset:3px; }
+.travel-link:focus-visible { outline:3px solid #315c75; outline-offset:3px; }
+</style>
 </head>
 <body>
 
@@ -1187,7 +1193,10 @@ html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
     <label><input type="checkbox" id="largeReading">辞典カードの文字を大きくする</label>
   </dialog>
   <section class="hero">
-    <div class="kicker">Kyoto Dialect, Decoded</div>
+    <div class="guide-entry">
+      <div class="kicker">Kyoto Dialect, Decoded</div>
+      <a class="travel-link" href="guide/" lang="en">Languages / Travel guide</a>
+    </div>
     <div class="hero-art">
       <div class="hero-copy">
         <h1 class="hero-title"><span class="title-sub">洛中リアル・京ことば辞典。</span></h1>
@@ -1243,6 +1252,7 @@ html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
       </div>
       <button class="street-button" type="button" data-street-action="toggle" aria-expanded="false" aria-controls="street-questions">道案内を練習する</button>
       <div id="street-questions" hidden></div>
+      <a class="travel-link" href="guide/#directions" lang="en">Practise in more languages</a>
     </section>
     <div class="rakuchu-map">
       <div class="map-canvas" id="mapCanvas" aria-label="洛中地図のフレーズピン">
@@ -1936,6 +1946,6 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
 render();
 setView(viewFromHash(),false);
 </script>
-<script src="assets/street-directions.js?v=20261204" defer></script>
+<script src="assets/street-directions.js?v=20261205" defer></script>
 </body>
 </html>

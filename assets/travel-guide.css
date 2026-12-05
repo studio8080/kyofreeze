@@ -1,0 +1,62 @@
+:root {
+  color-scheme: light;
+  --paper: #f9f1e1;
+  --card: #fffbf0;
+  --ink: #2d2922;
+  --muted: #66523f;
+  --line: #cdb594;
+  --accent: #833b34;
+  --green: #2b4c43;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 system-ui, "Hiragino Kaku Gothic ProN", Meiryo, sans-serif; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--green); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid #315c75; outline-offset: 3px; }
+p, h1, h2, h3, figure { margin: 0; }
+button, select { font: inherit; }
+h2 { line-height: 1.25; }
+.guide-wrap { width: min(1080px, 100% - clamp(28px, 7vw, 88px)); margin-inline: auto; }
+.skip-link { position: absolute; inset: 6px auto auto 8px; z-index: 1; padding: 8px 12px; background: var(--card); transform: translateY(-120%); }
+.skip-link:focus { transform: none; }
+.guide-header { background: var(--card); border-bottom: 1px solid var(--line); }
+.header-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; padding-block: 8px; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-size: 1.125rem; font-weight: 800; text-decoration: none; }
+.brand img { border-radius: 12px; }
+.language-control { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+.language-control label { font-weight: 650; }
+.language-control select { max-width: 100%; min-height: 44px; padding: 4px 8px; color: var(--ink); background: #fffdf7; border: 1px solid #937354; border-radius: 6px; }
+.guide-hero { display: grid; grid-template-columns: 1fr minmax(200px, .75fr); align-items: stretch; margin-top: clamp(22px, 5vw, 60px); background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.guide-intro { padding: clamp(20px, 4vw, 46px); }
+.guide-intro h1 { font: 740 clamp(1.8rem, 4.6vw, 3.5rem)/1.12 system-ui, sans-serif; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.guide-intro p { max-width: 50ch; margin-top: 14px; color: var(--muted); }
+.guide-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.guide-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 5px 12px; border: 1px solid #967656; border-radius: 8px; font-weight: 650; }
+.guide-hero picture { min-height: 220px; }
+.guide-hero-image { width: 100%; height: 100%; object-fit: cover; }
+.guide-section { margin-block: clamp(32px, 6vw, 72px); scroll-margin-top: 16px; }
+.section-intro { margin-top: 6px; margin-bottom: 16px; color: var(--muted); }
+.phrase-grid, .place-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.phrase-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); }
+.phrase, .place { min-width: 0; padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow-wrap: anywhere; }
+.phrase h3, .place h3 { font-size: 1.16rem; }
+.romanization, .place .place-name { color: var(--muted); font-size: .9rem; }
+.phrase-detail, .place-detail { margin-top: 6px; }
+.guide-map { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 18px; }
+.guide-map figure { padding: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.guide-map img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #f0e1c3; border-radius: 6px; }
+.guide-map figcaption { margin: 6px 2px 0; font-size: .9rem; color: var(--muted); }
+.guide-map a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
+#directions .street-directions { margin: 12px 0 0; font: inherit; }
+.guide-section .street-head p { max-width: 60ch; }
+.guide-section .street-choice { overflow-wrap: anywhere; }
+.guide-section .street-start { max-width: 100%; padding: 0 3px; text-align: center; overflow-wrap: anywhere; }
+.guide-section .street-roads { margin-bottom: 0; }
+footer.guide-wrap { padding-bottom: 24px; }
+
+@media (max-width: 650px) {
+  .guide-hero, .guide-map { grid-template-columns: 1fr; }
+  .guide-hero picture { min-height: 0; }
+  .guide-hero-image { height: clamp(125px, 40vw, 230px); object-position: center 48%; }
+}
