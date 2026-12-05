@@ -82,8 +82,10 @@
   const quiz = document.getElementById("street-directions");
   const panel = document.getElementById("street-questions");
   const toggle = quiz.querySelector('[data-street-action="toggle"]');
+  const languageGroup = quiz.querySelector(".street-languages");
   const languageButtons = quiz.querySelectorAll("[data-street-language]");
-  let language = "ja";
+  const travelLocales = quiz.hasAttribute("data-travel-quiz") ? window.KYOFREEZE_TRAVEL_COPY : null;
+  let language = travelLocales ? document.documentElement.lang : "ja";
   let expanded = false;
   let step = 0;
   let answer = "";
@@ -93,20 +95,25 @@
     return `<button type="button" class="${style}" data-street-action="${action}">${label}</button>`;
   }
 
+  function directionLabel(direction) {
+    return travelLocales?.[language].quiz?.directionNames[direction.id] ?? direction[language];
+  }
+
   function renderQuestion(question, labels) {
+    const roadLanguage = language === "ja" ? "ja" : "en";
     const options = directions.map(direction => {
       let state = "";
       if (answer && direction.id === question.direction) state = " is-correct";
       else if (answer === direction.id) state = " is-wrong";
       return `<button class="street-choice${state}" type="button" data-direction="${direction.id}"${answer ? " disabled" : ""}>
-        <span aria-hidden="true">${direction.arrow}</span> ${direction[language]}
+        <span aria-hidden="true">${direction.arrow}</span> ${directionLabel(direction)}
       </button>`;
     }).join("");
 
     const feedback = answer ? `
       <div class="street-feedback">
         <h4 tabindex="-1" data-street-feedback>${answer === question.direction ? labels.right : labels.wrong}</h4>
-        <p>${question.explanation[language]}</p>
+        <p>${travelLocales?.[language].quiz?.explanations[step] ?? question.explanation[language]}</p>
         <a href="${question.source}" target="_blank" rel="noopener noreferrer">${labels.source} ↗</a>
         <div class="street-actions">
           ${button(step + 1 < questions.length ? labels.next : labels.review, "next")}
@@ -118,20 +125,21 @@
       <div class="street-prompt">
         <p class="street-progress">${step + 1} / ${questions.length}</p>
         <h4 tabindex="-1" data-street-prompt><span lang="ja">${question.address}</span></h4>
-        ${language === "en" ? `<p class="street-reading">${question.reading}</p>` : ""}
+        ${language !== "ja" ? `<p class="street-reading">${question.reading}</p>` : ""}
       </div>
       <figure class="street-sketch">
         <figcaption>${labels.sketch}</figcaption>
         <div class="street-crossing">${options}<span class="street-start">${labels.from}</span></div>
-        <p class="street-roads"><span>↕ ${labels.vertical} · ${question.vertical[language]}</span>
-          <span>↔ ${labels.horizontal} · ${question.horizontal[language]}</span></p>
+        <p class="street-roads"><span>↕ ${labels.vertical} · ${question.vertical[roadLanguage]}</span>
+          <span>↔ ${labels.horizontal} · ${question.horizontal[roadLanguage]}</span></p>
       </figure>${feedback}`;
   }
 
   function render() {
-    const labels = copy[language];
+    const locale = travelLocales?.[language];
+    const labels = locale ? { ...(locale.quiz?.labels ?? copy[language]), map: locale.guide.map } : copy[language];
     quiz.lang = language;
-    quiz.querySelector(".street-languages").setAttribute("aria-label", labels.languages);
+    languageGroup?.setAttribute("aria-label", labels.languages);
     languageButtons.forEach(item => item.setAttribute("aria-pressed", String(item.dataset.streetLanguage === language)));
     quiz.querySelectorAll("[data-street-copy]").forEach(item => {
       item.textContent = labels[item.dataset.streetCopy];
@@ -146,7 +154,7 @@
     } else {
       const rules = questions.map(question => {
         const direction = directions.find(item => item.id === question.direction);
-        return `<li><span lang="ja">${question.word}</span>${language === "en" ? ` (${question.romaji})` : ""} → ${direction[language]}</li>`;
+        return `<li><span lang="ja">${question.word}</span>${language !== "ja" ? ` (${question.romaji})` : ""} → ${directionLabel(direction)}</li>`;
       }).join("");
       panel.innerHTML = `<h4 tabindex="-1" data-street-prompt>${labels.results}</h4>
         <ul class="street-review">${rules}</ul>${button(labels.restart, "restart")}`;
@@ -172,6 +180,13 @@
 
     const action = event.target.closest("[data-street-action]")?.dataset.streetAction;
     if (action === "map") {
+      if (travelLocales) {
+        const heading = document.getElementById("map-title");
+        heading.tabIndex = -1;
+        heading.focus();
+        heading.scrollIntoView({ block: "start" });
+        return;
+      }
       showMapSpot(questions[step].term);
       const cardTitle = document.querySelector("#mapPanel h3");
       cardTitle?.setAttribute("tabindex", "-1");
@@ -196,6 +211,15 @@
   }
 
   quiz.hidden = false;
+  if (travelLocales) {
+    document.addEventListener("kyofreeze-language-change", event => {
+      if (!Object.hasOwn(travelLocales, event.detail)) return;
+      language = event.detail;
+      render();
+    });
+    render();
+    return;
+  }
   if (location.hash === "#map-en") {
     expanded = true;
     syncLocation();

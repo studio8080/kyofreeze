@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f1e1">
+  <meta name="description" content="Learn Kyoto phrases and practise reading local addresses in your language.">
+  <meta property="og:image" content="https://studio8080.github.io/kyofreeze/assets/travel-town.webp">
+  <title>Kyoto travel phrasebook · 京ふれーず</title>
+  <link rel="icon" href="../assets/icons/app-icon-512.png">
+  <link rel="stylesheet" href="../assets/street-directions.css?v=20261205">
+  <link rel="stylesheet" href="../assets/travel-guide.css">
+  <script src="../assets/travel-copy.js" defer></script>
+  <script src="../assets/travel-guide.js" defer></script>
+  <script src="../assets/street-directions.js?v=20261205" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-copy="skip">Skip to the guide</a>
+  <header class="guide-header">
+    <div class="guide-wrap header-inner">
+      <a class="brand" href="../" aria-label="京ふれーず">
+        <img src="../assets/icons/app-icon-512.png" alt="" width="44" height="44">
+        <span lang="ja">京ふれーず</span>
+      </a>
+      <div class="language-control">
+        <label for="travel-language" data-copy="language">Language</label>
+        <select id="travel-language" disabled><option value="en" lang="en">English</option></select>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="guide-wrap" tabindex="-1">
+    <section class="guide-hero" aria-labelledby="guide-title">
+      <div class="guide-intro">
+        <h1 id="guide-title" data-copy="title">Kyoto phrases for your trip</h1>
+        <p data-copy="intro">Learn the words you’ll hear in Kyoto and how to read the city’s addresses.</p>
+        <nav class="guide-nav" aria-label="Guide" data-copy-label="guideNav">
+          <a href="#phrases" data-copy="phrases">Useful phrases</a>
+          <a href="#map" data-copy="map">Central Kyoto map</a>
+          <a href="#directions" data-copy="directions">Address quiz</a>
+        </nav>
+      </div>
+      <picture>
+        <img class="guide-hero-image" src="../assets/travel-town.webp" alt="" width="800" height="427" decoding="async">
+      </picture>
+    </section>
+    <noscript><p><a href="../#map-en">Kyoto address quiz in English</a> · <a href="../" lang="ja">日本語の辞典</a></p></noscript>
+    <section id="phrases" class="guide-section" aria-labelledby="phrase-title">
+      <h2 id="phrase-title" data-copy="phrases">Useful phrases</h2>
+      <p class="section-intro" data-copy="phraseIntro">Read the Japanese and romanization, then check when each expression is used.</p>
+      <ul class="phrase-grid" id="travel-phrases"></ul>
+    </section>
+    <section id="map" class="guide-section" aria-labelledby="map-title">
+      <h2 id="map-title" data-copy="map">Central Kyoto map</h2>
+      <p class="section-intro" data-copy="mapIntro">Three reference points for finding your way in central Kyoto.</p>
+      <div class="guide-map">
+        <ul id="travel-places" class="place-list"></ul>
+        <figure>
+          <img src="../assets/travel-map.webp" alt="Illustrated map of central Kyoto" data-copy-alt="mapAlt" width="1120" height="630" loading="lazy" decoding="async">
+          <figcaption data-copy="mapCaption">Illustrated map. Locations are approximate.</figcaption>
+          <a href="../#map" data-copy="fullMap">Open the interactive map in Japanese</a>
+        </figure>
+      </div>
+    </section>
+    <section id="directions" class="guide-section" aria-labelledby="directions-title">
+      <h2 id="directions-title" data-copy="directions">Address quiz</h2>
+      <section class="street-directions" id="street-directions" aria-labelledby="street-title" data-travel-quiz hidden>
+        <div class="street-head">
+          <div>
+            <h3 id="street-title" data-street-copy="title">Read Kyoto addresses</h3>
+            <p data-street-copy="intro">Read four real Kyoto addresses and choose which way to go.</p>
+          </div>
+        </div>
+        <button class="street-button" type="button" data-street-action="toggle" aria-expanded="false" aria-controls="street-questions">Practise directions</button>
+        <div id="street-questions" hidden></div>
+      </section>
+    </section>
+  </main>
+  <footer class="guide-wrap"><a href="../" data-copy="dictionary">Open the Japanese dictionary</a></footer>
+</body>
+</html>
