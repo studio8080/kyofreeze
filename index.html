@@ -1195,7 +1195,7 @@ html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
 .travel-link { display:inline-flex; min-height:44px; align-items:center; padding:5px 12px; border:1px solid #937354; border-radius:10px; color:#3c4438; background:#fff9eb; font-weight:800; text-decoration:underline; text-underline-offset:3px; }
 .travel-link:focus-visible { outline:3px solid #315c75; outline-offset:3px; }
 </style>
-<link rel="stylesheet" href="assets/notebook.css?v=20261214">
+<link rel="stylesheet" href="assets/notebook.css?v=20261214b">
 </head>
 <body>
 
@@ -1271,6 +1271,7 @@ html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
       <div class="chips" id="chips"></div>
     </section>
 
+    <nav class="word-links" aria-label="京ことばの読み物"><a href="words/">例文で読む京ことば</a><a href="words/directions/">京都の住所の読み方</a></nav>
     <div class="tabs" id="tabs"></div>
     <section class="grid" id="grid"></section>
   </section>
@@ -1347,7 +1348,7 @@ html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
 </footer>
 
 <script src="assets/data/terms-data.js?v=20261214"></script>
-<script src="assets/notebook.js?v=20261214"></script>
+<script src="assets/notebook.js?v=20261214b"></script>
 <script>
 const CATS = {
   greet:{label:"あいさつ・語尾", seal:"礼", css:"pop-aqua"},
@@ -2079,6 +2080,13 @@ const notebook=createNotebook(D,openModal);
 /* init */
 render();
 setView(viewFromHash(),false);
+const selectedTerm = new URLSearchParams(location.search).get("term");
+if (D.some(t => t.k === selectedTerm)) {
+  openModal(selectedTerm);
+  const current = new URL(location.href);
+  current.searchParams.delete("term");
+  history.replaceState(history.state, "", current);
+}
 </script>
 <script src="assets/street-directions.js?v=20261205" defer></script>
 </body>
