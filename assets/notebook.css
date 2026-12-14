@@ -69,3 +69,9 @@ header{position:relative}
   .hero-title .title-sub{font-size:clamp(18px,5.2vw,28px)}
 }
 .hero::before,.hero::after{display:none}
+
+.transfer{margin-top:24px;border-block:1px solid #d4b690;padding:12px 0}
+.transfer summary{cursor:pointer;font-weight:700;padding:10px 0}
+.transfer p{line-height:1.8}
+.transfer button,.word-links a{display:inline-block;padding:12px 16px;margin:4px;border:1px solid #965e4b;background:#fffaf0;color:#713b31;border-radius:8px;font:inherit;cursor:pointer}
+.word-links{margin:10px auto;text-align:center}

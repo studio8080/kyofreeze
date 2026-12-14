@@ -18,6 +18,15 @@ function createNotebook(terms, open) {
     const [,level,title,phrase] = ranks.find(([min]) => score >= min);
     return { level, title, phrase };
   }
+  function validate(data) {
+    const validList = (items,max) => Array.isArray(items) && items.length <= max &&
+      new Set(items).size === items.length && items.every(k => words.has(k));
+    if (!validList(data.saved,12) || !validList(data.review,8) ||
+        !(data.best === null || (Number.isInteger(data.best) && data.best >= 0 && data.best <= 10)) ||
+        !outfits.some(([id]) => id === data.pose) || (data.pose !== "pose" && data.best < 4)) {
+      throw new Error("Invalid notebook");
+    }
+  }
   function load() {
     const data = JSON.parse(localStorage.getItem(key) ?? '{"saved":[],"review":[],"best":null,"pose":"pose"}');
     if (!Array.isArray(data.saved) || !Array.isArray(data.review) ||
@@ -102,8 +111,61 @@ function createNotebook(terms, open) {
         ${level < 2 ? "4問正解で羽織を選べます。" : ""}</p>
         <div class="outfits"></div>
       </section>
+      <details class="transfer">
+        <summary>ことは帖のバックアップ・引き継ぎ</summary>
+        <p>保存札、復習札、検定の最高点、着せ替えをファイルに保存できます。別のブラウザでは、そのファイルを選んで読み込んでください。読み込むと今の記録を置き換えます。</p>
+        <button type="button" id="export-book">ファイルに保存</button>
+        <button type="button" id="import-book">読み込むファイルを選ぶ</button>
+        <input type="file" hidden id="book-file" accept=".json,application/json">
+        <p role="status" id="transfer-result"></p>
+      </details>
       <p class="local-note">記録はこのブラウザだけに保存されます。アプリ版とは同期されません。</p>`;
     book.querySelector("#daily").onclick = () => open(word.k);
+    const info = book.querySelector("#transfer-result");
+    const picker = book.querySelector("#book-file");
+    const report = message => { info.textContent = message; };
+    book.querySelector("#export-book").onclick = () => {
+      try {
+        const snapshot = load();
+        validate(snapshot);
+        const blob = new Blob([JSON.stringify({format:key, data:snapshot})], {type:"application/json"});
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "kyofreeze-" + Date.now() + ".json";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+        report("ダウンロード先にファイルがあることをご確認ください。");
+      } catch { report("書き出せませんでした。記録とブラウザの設定をご確認ください。"); }
+    };
+    book.querySelector("#import-book").onclick = () => picker.click();
+    picker.onchange = async () => {
+      const file = picker.files[0];
+      picker.value = "";
+      if (!file) return;
+      let data;
+      try {
+        if (file.size > 65536) throw new Error();
+        const payload = JSON.parse(await file.text());
+        if (payload.format !== key) throw new Error();
+        validate(payload.data);
+        data = payload.data;
+      } catch { report("このファイルは読み込めません。Web版のことは帖から保存したファイルを選んでください。"); return; }
+      if (!picker.isConnected || book.classList.contains("is-hidden")) return;
+      if (!confirm(`保存札${data.saved.length}枚、復習札${data.review.length}枚、最高点${data.best ?? "未記録"}。今のことは帖をこの内容に置き換えますか？`)) {
+        report("読み込みを取り消しました。");
+        return;
+      }
+      const error = update(current => {
+        current.saved = data.saved;
+        current.review = data.review;
+        current.best = data.best;
+        current.pose = data.pose;
+      });
+      if (error) { report(error); return; }
+      show(true);
+      book.querySelector(".transfer").open = true;
+      book.querySelector("#transfer-result").textContent = "ことは帖を読み込みました。";
+    };
     function shelf(selector, items, empty, reviewMode) {
       const list = book.querySelector(selector);
       if (!items.length) list.textContent = empty;
