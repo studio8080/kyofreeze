@@ -60,3 +60,17 @@ footer.guide-wrap { padding-bottom: 24px; }
   .guide-hero picture { min-height: 0; }
   .guide-hero-image { height: clamp(125px, 40vw, 230px); object-position: center 48%; }
 }
+
+.guide-nav a[hidden] { display:none }
+#lesson-search input, .lesson-actions button, #conversation button {
+  min-height:44px; background:var(--card); color:var(--green); border:1px solid #967656;
+  font:inherit; font-weight:650; border-radius:8px; padding:6px 12px;
+}
+#lesson-search input { width:100%; font-weight:400; background:white }
+.lesson-actions { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 }
+.lesson-actions button, #conversation button { cursor:pointer }
+.lesson-actions [aria-pressed="true"], #conversation .answer { color:white; background:var(--green) }
+.lesson-question { padding:clamp(16px,3vw,32px); background:var(--card); border:1px solid var(--line); border-radius:12px; margin-top:14px }
+.lesson-question p { margin:0 0 10px }
+#conversation button:disabled { cursor:default }
+#lesson-search input:focus-visible,.lesson-question:focus-visible { outline:3px solid #315c75; outline-offset:3px }

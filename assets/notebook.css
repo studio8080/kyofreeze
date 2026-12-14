@@ -1,0 +1,71 @@
+#notebook{
+  max-width:880px;margin:24px auto 48px;padding:clamp(14px,3vw,36px);
+  color:#4a3729;background:#fff9ed url("materials/kozo-washi.jpg") center/384px;
+  border:1px solid #d4b690;border-left:6px double #ad694e;border-radius:8px;
+  box-shadow:0 4px 0 #ebdec7,0 12px 30px #492e1517;
+}
+#notebook h2,#notebook h3,#notebook p{margin:0}
+#notebook h2,#notebook h3,#daily{font-family:"Shippori Mincho",serif}
+#notebook h2{font-size:clamp(26px,4vw,38px);letter-spacing:.15em}
+#notebook h3{font-size:20px;border-bottom:1px solid #c6a886;padding-bottom:6px;margin-bottom:12px}
+#notebook h3 small{float:right;font:700 14px/2 sans-serif;color:#86382c}
+#notebook button,.save-slip{
+  background:#fffcf5;border:1px solid #cfa886;color:#6a352b;border-radius:7px;
+  font:inherit;font-weight:700;min-height:44px;padding:6px 12px;cursor:pointer;
+}
+#notebook button.ink{background:none;border:0;text-align:left;color:#843a30;padding:6px 0}
+#notebook button:enabled:hover,.save-slip:hover{text-decoration:underline;text-underline-offset:4px}
+#notebook button:focus-visible,.save-slip:focus-visible{outline:3px solid #176369;outline-offset:3px}
+#notebook .journal-top{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:6px}
+#notebook .journal-top p{margin-top:18px;font-weight:700;color:#65513b;font-size:14px}
+.journal-top img{display:block;width:100%;height:clamp(148px,30vw,232px);object-fit:contain}
+#notebook #daily{display:block;font:800 clamp(18px,3.8vw,28px)/1.5 "Shippori Mincho",serif}
+.journal-shelves{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0 30px;font-size:15px}
+.journal-shelves section>div>div{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px dashed #c6a886;padding:5px 0}
+#notebook #review-slips button+button{flex:none;font-size:13px}
+.outfits{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(4px,1.6vw,16px);margin:14px auto}
+#notebook .outfits button{padding:8px 2px;font-size:clamp(12px,2.8vw,16px)}
+.outfits img{display:block;width:100%;height:clamp(88px,26vw,170px);object-fit:contain}
+.outfits small{display:block}
+#notebook .outfits [aria-pressed=true]{box-shadow:inset 0 0 0 2px #953d30;background:#fff1de}
+#notebook .outfits button:disabled{color:#66564a;background:#fbf4e7;cursor:default}
+.outfits button:disabled img{filter:saturate(.35)}
+.local-note,.save-state,#record-message{font-size:14px;color:#674837}
+#record-message:empty,.save-state:empty{display:none}
+.save-slip{align-self:start}
+.save-slip[aria-pressed=true]{background:#8e3f35;color:white}
+@media(max-width:680px){
+  .journal-shelves{grid-template-columns:1fr}
+  .view-switch{display:grid;width:100%;grid-template-columns:repeat(2,1fr);gap:7px}
+  .view-switch .view-btn{min-height:44px;font-size:14px;padding:6px}
+  .wardrobe p{font-size:14px}
+}
+
+/* Keep the text clear of Kotoha and the town illustration. */
+.hbar{padding-inline:16px}
+header{position:relative}
+.hero{padding-top:14px}
+.hero .guide-entry{align-items:center}
+.volume{font-weight:800;color:#743d2d;font-size:14px;letter-spacing:.05em}
+.guide-entry .travel-link{font-size:14px}
+.hero .hero-copy{padding:20px 24px;border-left:6px solid #903f32;background:#fff9ecef;border-radius:6px 14px 14px 6px;max-width:460px}
+.hero-title .title-sub{background:none;border:0;padding:0;border-radius:0;box-shadow:none;color:#492d22;letter-spacing:.1em}
+.hero-title .title-sub::before,.hero-lead::before{display:none}
+.hero .hero-lead{margin-top:12px;text-shadow:none;color:#482f24;font-weight:700;line-height:1.8}
+#dictView::before{opacity:.17}
+@media(max-width:760px){
+  .hbar{padding:8px 12px}
+  .header-copy{display:none}
+  .header-actions{margin-left:auto}
+  .hero .guide-entry{gap:4px;flex-wrap:nowrap}
+  .guide-entry .travel-link,.volume{font-size:clamp(11px,3.4vw,14px);letter-spacing:0}
+  .guide-entry .travel-link{padding:5px 7px}
+  .hero .hero-art{min-height:236px;padding:12px;display:flex;align-items:center;justify-content:flex-end}
+  .hero .hero-copy{width:63%;margin:0;padding:13px 10px;border-left-width:3px}
+  .hero .hero-character{opacity:1;left:-3%;width:42%;bottom:-3%}
+  .hero .hero-name{left:3%;bottom:10px;gap:4px;padding:5px;border-width:2px}
+  .hero .hero-name b{font-size:14px}
+  .hero .hero-lead{font-size:clamp(13px,3.6vw,15px);line-height:1.7}
+  .hero-title .title-sub{font-size:clamp(18px,5.2vw,28px)}
+}
+.hero::before,.hero::after{display:none}
