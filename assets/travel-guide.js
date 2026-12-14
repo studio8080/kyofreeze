@@ -64,6 +64,89 @@
     }));
   }
 
+  function renderLesson(language) {
+    const data = Object.hasOwn(window.KYOFREEZE_LESSONS,language) ? window.KYOFREEZE_LESSONS[language] : null;
+    const controls = document.getElementById("lesson-search");
+    const practice = document.getElementById("conversation");
+    const nav = document.getElementById("practice-link");
+    controls.replaceChildren();
+    practice.replaceChildren();
+    controls.hidden = practice.hidden = nav.hidden = !data;
+    if (!data) return;
+    nav.textContent = data.practice;
+    document.querySelector('[data-copy="phraseIntro"]').textContent = data.intro;
+    const input = node("input");
+    input.type = "search";
+    input.placeholder = data.placeholder;
+    input.setAttribute("aria-label",data.search);
+    const filters = node("div","lesson-actions");
+    const empty = node("p","",data.empty);
+    empty.setAttribute("role","status");
+    controls.append(input,filters,empty);
+    let group = 0;
+    const normalize = text => text.normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toLowerCase();
+    function find() {
+      const query = normalize(input.value);
+      const entries = query ? data.groups.flat().filter(row=>row.some(s=>normalize(s).includes(query))) : data.groups[group];
+      Array.from(filters.children).forEach((b,i)=>b.setAttribute("aria-pressed",String(!query && i===group)));
+      empty.hidden = entries.length > 0;
+      phrases.replaceChildren(...entries.map(([word,roman,meaning,usage])=>{
+        const item = node("li","phrase");
+        const term = node("h3","",word);
+        term.lang = "ja";
+        const reading = node("p","romanization",roman);
+        reading.lang = "ja-Latn";
+        item.append(term,reading,node("strong","",meaning),node("p","phrase-detail",usage));
+        return item;
+      }));
+    }
+    data.names.forEach((name,i)=>{
+      const button = node("button","",name);
+      button.onclick = () => {group=i; input.value=""; find();};
+      filters.append(button);
+    });
+    input.oninput = find;
+    find();
+
+    const title = node("h2","",data.heading);
+    title.id = "conversation-title";
+    const panel = node("div","lesson-question");
+    panel.setAttribute("aria-live","polite");
+    panel.tabIndex = -1;
+    practice.append(title,panel);
+    let score = 0;
+    function ask(index) {
+      const q = data.exercises[index];
+      if (!q) {
+        const retry = node("button","",data.retry);
+        retry.onclick = () => { score=0; ask(0); panel.focus(); };
+        panel.replaceChildren(node("p","",data.results[score]),retry);
+        return;
+      }
+      const options = node("div","lesson-actions");
+      const feedback = node("div");
+      panel.replaceChildren(node("p","",q.progress),node("h3","",q.prompt),options,feedback);
+      q.options.forEach(option=>{
+        const b = node("button","",option);
+        b.lang = "ja";
+        b.onclick = () => {
+          const correct = option===q.answer;
+          if (correct) score++;
+          for (const btn of options.children) {
+            btn.disabled=true;
+            if (btn.textContent===q.answer) btn.classList.add("answer");
+          }
+          const next = node("button","",index+1===data.exercises.length ? data.finish : data.next);
+          next.onclick = () => {ask(index+1);panel.focus();};
+          feedback.append(node("strong","",correct ? data.correct : q.wrong),node("p","",q.example),next);
+          next.focus({preventScroll:true});
+        };
+        options.append(b);
+      });
+    }
+    ask(0);
+  }
+
   function applyLanguage(language) {
     const locale = locales[language];
     document.documentElement.lang = language;
@@ -76,6 +159,7 @@
     document.querySelector("[data-copy-label]").setAttribute("aria-label", locale.guide.guideNav);
     document.querySelector("[data-copy-alt]").alt = locale.guide.mapAlt;
     renderCards(locale);
+    renderLesson(language);
     document.dispatchEvent(new CustomEvent("kyofreeze-language-change", { detail: language }));
   }
 

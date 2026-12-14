@@ -11,9 +11,10 @@
   <title>Kyoto travel phrasebook · 京ふれーず</title>
   <link rel="icon" href="../assets/icons/app-icon-512.png">
   <link rel="stylesheet" href="../assets/street-directions.css?v=20261205">
-  <link rel="stylesheet" href="../assets/travel-guide.css">
+  <link rel="stylesheet" href="../assets/travel-guide.css?v=20261214">
   <script src="../assets/travel-copy.js" defer></script>
-  <script src="../assets/travel-guide.js" defer></script>
+  <script src="../assets/guide-lessons.js?v=20261214" defer></script>
+  <script src="../assets/travel-guide.js?v=20261214" defer></script>
   <script src="../assets/street-directions.js?v=20261205" defer></script>
 </head>
 <body>
@@ -39,6 +40,7 @@
           <a href="#phrases" data-copy="phrases">Useful phrases</a>
           <a href="#map" data-copy="map">Central Kyoto map</a>
           <a href="#directions" data-copy="directions">Address quiz</a>
+          <a id="practice-link" href="#conversation" hidden></a>
         </nav>
       </div>
       <picture>
@@ -49,8 +51,10 @@
     <section id="phrases" class="guide-section" aria-labelledby="phrase-title">
       <h2 id="phrase-title" data-copy="phrases">Useful phrases</h2>
       <p class="section-intro" data-copy="phraseIntro">Read the Japanese and romanization, then check when each expression is used.</p>
+      <div id="lesson-search" hidden></div>
       <ul class="phrase-grid" id="travel-phrases"></ul>
     </section>
+    <section id="conversation" class="guide-section" aria-labelledby="conversation-title" hidden></section>
     <section id="map" class="guide-section" aria-labelledby="map-title">
       <h2 id="map-title" data-copy="map">Central Kyoto map</h2>
       <p class="section-intro" data-copy="mapIntro">Three reference points for finding your way in central Kyoto.</p>
