@@ -155,16 +155,21 @@ function createNotebook(terms, open) {
         report("読み込みを取り消しました。");
         return;
       }
-      const error = update(current => {
-        current.saved = data.saved;
-        current.review = data.review;
-        current.best = data.best;
-        current.pose = data.pose;
-      });
-      if (error) { report(error); return; }
+      // A confirmed, validated backup replaces the notebook even when the old record cannot be read.
+      try {
+        const {saved, review, best, pose} = data;
+        localStorage.setItem(key, JSON.stringify({saved, review, best, pose}));
+      } catch {
+        report(warning);
+        return;
+      }
+      refresh();
       show(true);
-      book.querySelector(".transfer").open = true;
-      book.querySelector("#transfer-result").textContent = "ことは帖を読み込みました。";
+      const transfer = book.querySelector(".transfer");
+      transfer.open = true;
+      transfer.querySelector("#transfer-result").textContent = "ことは帖を読み込みました。";
+      transfer.scrollIntoView({block:"nearest",behavior:"instant"});
+      transfer.querySelector("#import-book").focus({preventScroll:true});
     };
     function shelf(selector, items, empty, reviewMode) {
       const list = book.querySelector(selector);
