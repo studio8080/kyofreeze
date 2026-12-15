@@ -1814,7 +1814,7 @@ function shareText(d){
 }
 async function shareEntry(k){
   const d=D.find(x=>x.k===k); if(!d) return;
-  const data={title:`京ふれーず: ${d.k}`,text:shareText(d),url:location.href};
+  const data={title:`京ふれーず: ${d.k}`,text:shareText(d),url:new URL(`./?term=${encodeURIComponent(d.k)}#dict`,location.href).href};
   if(navigator.share){
     try{await navigator.share(data);return;}catch(e){if(e.name==="AbortError") return;}
   }
