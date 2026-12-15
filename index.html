@@ -1348,7 +1348,7 @@ html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
 </footer>
 
 <script src="assets/data/terms-data.js?v=20261214"></script>
-<script src="assets/notebook.js?v=20261214b"></script>
+<script src="assets/notebook.js?v=20261215a"></script>
 <script>
 const CATS = {
   greet:{label:"あいさつ・語尾", seal:"礼", css:"pop-aqua"},
@@ -1814,7 +1814,7 @@ function shareText(d){
 }
 async function shareEntry(k){
   const d=D.find(x=>x.k===k); if(!d) return;
-  const data={title:`京ふれーず: ${d.k}`,text:shareText(d),url:location.href};
+  const data={title:`京ふれーず: ${d.k}`,text:shareText(d),url:new URL(`./?term=${encodeURIComponent(d.k)}#dict`,location.href).href};
   if(navigator.share){
     try{await navigator.share(data);return;}catch(e){if(e.name==="AbortError") return;}
   }
