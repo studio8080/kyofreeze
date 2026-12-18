@@ -1710,7 +1710,7 @@ function cardHTML(d){
 function render(){
   const list = D.filter(matches);
   if(!list.length){
-    gridEl.innerHTML=`<div class="empty"><span class="big"></span>そのお言葉は、まだ辞典におへんなあ。<br>別の京ことばで探してみておくれやす。</div>`;
+    gridEl.innerHTML=`<div class="empty"><span class="big"></span>そのお言葉は、まだ辞典におへんなあ。<br>別の京ことばで探してみておくれやす。<br><a href="words/">例文から京ことばを探す</a></div>`;
     return;
   }
   // カテゴリ別セクション（すべて表示 & 検索なしのとき）
