@@ -1738,8 +1738,8 @@ function render(){
 /* ------- modal ------- */
 const mback=document.getElementById("mback");
 const modal=document.getElementById("modal");
-let opener;
-function openModal(k){
+let opener,scrollToOpener=false;
+function openModal(k,returnTarget){
   const d=D.find(x=>x.k===k); if(!d) return;
   const cat=CATS[d.c];
   const beans=Array.from({length:5},(_,i)=>`<span class="${i<d.h?'on':''}"></span>`).join("");
@@ -1791,7 +1791,7 @@ function openModal(k){
         ${rel?`<div class="block"><span class="blabel">関連する京ことば</span><div class="rel">${rel}</div></div>`:""}
       </div>
     </div>`;
-  if(!mback.classList.contains("open")) opener=document.activeElement;
+  if(!mback.classList.contains("open")) { opener=returnTarget || document.activeElement; scrollToOpener=Boolean(returnTarget); }
   mback.classList.add("open");
   notebook.bind(modal,k);
   modal.setAttribute("aria-label",d.k);
@@ -1808,6 +1808,7 @@ function closeModal(){
   document.body.style.overflow="";
   document.querySelectorAll("main,header,footer").forEach(el=>el.inert=false);
   opener?.focus({preventScroll:true});
+  if(scrollToOpener) opener?.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"});
   if(activeView==="notebook") notebook.show(true);
 }
 function shareText(d){
@@ -2083,7 +2084,19 @@ render();
 setView(viewFromHash(),false);
 const selectedTerm = new URLSearchParams(location.search).get("term");
 if (D.some(t => t.k === selectedTerm)) {
-  openModal(selectedTerm);
+  let returnTarget;
+  if(activeView==="dict") {
+    const getCard = () => [...document.querySelectorAll("#dictView .card")].find(card => card.dataset.k === encodeURIComponent(selectedTerm));
+    returnTarget=getCard();
+    const collapsed = returnTarget?.closest(".cat-section.collapsed");
+    if(collapsed && !returnTarget.getClientRects().length) {
+      collapsedCats.delete(collapsed.dataset.catSection);
+      render();
+      returnTarget=getCard();
+    }
+    returnTarget ||= document.querySelector("#dictView #q");
+  }
+  openModal(selectedTerm, returnTarget);
   const current = new URL(location.href);
   current.searchParams.delete("term");
   history.replaceState(history.state, "", current);
