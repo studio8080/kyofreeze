@@ -28,6 +28,8 @@
     if (Object.hasOwn(locales, tag)) return tag;
     const normalized = tag.toLowerCase();
     if (normalized === "zh" || normalized.startsWith("zh-")) {
+      const script = normalized.split("-")[1];
+      if (script === "hans" || script === "hant") return script === "hant" ? "zh-Hant" : "zh-Hans";
       return /(?:^|-)(hant|tw|hk|mo)(?:-|$)/.test(normalized) ? "zh-Hant" : "zh-Hans";
     }
     const base = normalized.split("-")[0];
