@@ -2055,6 +2055,7 @@ gridEl.addEventListener("click",e=>{
     const c=t.dataset.collapse;
     if(collapsedCats.has(c)) collapsedCats.delete(c); else collapsedCats.add(c);
     render();
+    [...gridEl.querySelectorAll("[data-collapse]")].find(button => button.dataset.collapse === c)?.focus({preventScroll:true});
     return;
   }
   const s=e.target.closest("[data-share]");
