@@ -76,7 +76,15 @@
     controls.replaceChildren();
     practice.replaceChildren();
     controls.hidden = practice.hidden = nav.hidden = !data;
-    if (!data) return;
+    if (!data) {
+      if (location.hash === "#conversation") {
+        const next = new URL(location.href);
+        next.hash = "phrases";
+        history.replaceState(history.state, "", next);
+        if (document.activeElement !== picker) document.getElementById("phrases").scrollIntoView();
+      }
+      return;
+    }
     nav.textContent = data.practice;
     document.querySelector('[data-copy="phraseIntro"]').textContent = data.intro;
     const input = node("input");
