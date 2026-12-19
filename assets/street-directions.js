@@ -224,6 +224,7 @@
     expanded = true;
     syncLocation();
     quiz.scrollIntoView({ block: "start" });
+    panel.querySelector("[data-street-prompt]")?.focus();
   } else {
     render();
   }
