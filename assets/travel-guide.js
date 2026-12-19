@@ -44,7 +44,7 @@
     return element;
   }
 
-  function renderCards(locale) {
+  function renderCards(locale, language) {
     phrases.replaceChildren(...terms.map(([word, reading], index) => {
       const item = node("li", "phrase");
       const term = node("h3", "", word);
@@ -60,7 +60,9 @@
       const term = node("h3", "", word);
       term.lang = "ja";
       const link = node("a", "place-name", reading);
-      link.href = source;
+      link.href = language === "en" && source === "https://www.city.kyoto.lg.jp/sogo/page/0000013364.html"
+        ? "https://kyoto.travel/en/destinations/kyoto-city-office/"
+        : source;
       item.append(term, link, node("p", "place-detail", locale.placeNotes[index]));
       return item;
     }));
@@ -160,7 +162,7 @@
     });
     document.querySelector("[data-copy-label]").setAttribute("aria-label", locale.guide.guideNav);
     document.querySelector("[data-copy-alt]").alt = locale.guide.mapAlt;
-    renderCards(locale);
+    renderCards(locale, language);
     renderLesson(language);
     document.dispatchEvent(new CustomEvent("kyofreeze-language-change", { detail: language }));
   }
