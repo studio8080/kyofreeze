@@ -139,7 +139,7 @@
           const next = node("button","",index+1===data.exercises.length ? data.finish : data.next);
           next.onclick = () => {ask(index+1);panel.focus();};
           feedback.append(node("strong","",correct ? data.correct : q.wrong),node("p","",q.example),next);
-          next.focus({preventScroll:true});
+          next.focus();
         };
         options.append(b);
       });
