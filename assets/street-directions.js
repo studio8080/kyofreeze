@@ -125,7 +125,7 @@
       <div class="street-prompt">
         <p class="street-progress">${step + 1} / ${questions.length}</p>
         <h4 tabindex="-1" data-street-prompt><span lang="ja">${question.address}</span></h4>
-        ${language !== "ja" ? `<p class="street-reading">${question.reading}</p>` : ""}
+        ${language !== "ja" ? `<p class="street-reading" lang="ja-Latn">${question.reading}</p>` : ""}
       </div>
       <figure class="street-sketch">
         <figcaption>${labels.sketch}</figcaption>
@@ -154,7 +154,7 @@
     } else {
       const rules = questions.map(question => {
         const direction = directions.find(item => item.id === question.direction);
-        return `<li><span lang="ja">${question.word}</span>${language !== "ja" ? ` (${question.romaji})` : ""} → ${directionLabel(direction)}</li>`;
+        return `<li><span lang="ja">${question.word}</span>${language !== "ja" ? ` <span lang="ja-Latn">(${question.romaji})</span>` : ""} → ${directionLabel(direction)}</li>`;
       }).join("");
       panel.innerHTML = `<h4 tabindex="-1" data-street-prompt>${labels.results}</h4>
         <ul class="street-review">${rules}</ul>${button(labels.restart, "restart")}`;
