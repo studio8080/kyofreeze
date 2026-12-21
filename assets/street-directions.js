@@ -124,8 +124,8 @@
     return `
       <div class="street-prompt">
         <p class="street-progress">${step + 1} / ${questions.length}</p>
-        <h4 tabindex="-1" data-street-prompt><span lang="ja">${question.address}</span></h4>
-        ${language !== "ja" ? `<p class="street-reading" lang="ja-Latn">${question.reading}</p>` : ""}
+        <h4 tabindex="-1" data-street-prompt${language !== "ja" ? ' aria-describedby="street-question-reading"' : ""}><span lang="ja">${question.address}</span></h4>
+        ${language !== "ja" ? `<p id="street-question-reading" class="street-reading" lang="ja-Latn">${question.reading}</p>` : ""}
       </div>
       <figure class="street-sketch">
         <figcaption>${labels.sketch}</figcaption>
