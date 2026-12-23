@@ -1196,18 +1196,18 @@ html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
 .travel-link:focus-visible { outline:3px solid #315c75; outline-offset:3px; }
 </style>
 <link rel="stylesheet" href="assets/notebook.css?v=20261223-web1">
-<link rel="stylesheet" href="assets/browser.css?v=20261223">
+<link rel="stylesheet" href="assets/browser.css?v=20261223-noren">
 </head>
 <body>
 <a href="#dict" class="jump-main" id="jumpMain">本文へ移動</a>
 <header class="masthead">
   <div class="site-width top-line">
-    <a href="./" class="home-logo"><img src="assets/icons/app-icon-512.png" alt="" width="42" height="42">京ふれーず</a>
+    <a href="./" class="home-logo"><img src="assets/icons/app-icon-512.png" alt="" width="42" height="42"><span>京ふれーず<small lang="en">Kyoto Phrasebook</small></span></a>
     <nav aria-label="主なページ" class="primary-nav">
-      <button type="button" data-view="dict">京ことば辞典</button>
-      <button type="button" data-view="map">洛中地図</button>
-      <button type="button" data-view="quiz">はんなり検定</button>
-      <button type="button" data-view="notebook">ことは帖</button>
+      <button type="button" data-view="dict"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15M6 9v5m3-4v6m6-6v6m3-7v5"/></svg>京ことば辞典</button>
+      <button type="button" data-view="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 2v13l6-2 8 2 6-2V7l-3 1M8 11v8m8-3v5M18 6c0 3-4 7-4 7s-4-4-4-7a4 4 0 1 1 8 0Z"/><circle cx="14" cy="6" r="1"/></svg>洛中地図</button>
+      <button type="button" data-view="quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15h16l1 4H3l1-4Zm1 7h14M8 15v-2l2-2c1-2-2-4-1-7 1-3 5-3 6 0 1 3-2 5-1 7l2 2v2"/></svg>はんなり検定</button>
+      <button type="button" data-view="notebook"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18M2 7h4m-4 5h4m-4 5h4m6-14v8l2-2 2 2V3"/></svg>ことは帖</button>
     </nav>
     <div class="menu-tools">
       <a href="guide/" lang="en" class="globe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>Travel Guide</a>
@@ -1327,17 +1327,41 @@ html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
   <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
 </div>
 
-<footer>
-  <div class="wrap">
-    <div class="discl">
-      ※ 本アプリの「意訳」は、京ことばや京都ローカル表現に含まれるニュアンスをユーモアを交えて表現したものです。すべての京都の方が同じ意図で使うわけではありません。京ことばの奥ゆかしさを楽しむための読み物としてお使いください。
+<footer class="evening">
+  <div class="site-width">
+    <div class="foot-columns">
+      <div class="lantern">
+        <p>ほな、またおこしやす。</p>
+        <a href="./">京ふれーず</a>
+        <img loading="lazy" src="assets/hero/kyoto-machiya-decoration.png" width="900" height="572" alt="">
+      </div>
+      <nav aria-label="京ことばを楽しむ">
+        <h2>京ことばを楽しむ</h2>
+        <a href="#dict">京ことば辞典</a>
+        <a href="#map">洛中地図</a>
+        <a href="#quiz">はんなり検定</a>
+        <a href="#notebook">ことは帖・引き継ぎ</a>
+      </nav>
+      <nav aria-label="京都を歩く">
+        <h2>京都を歩く</h2>
+        <a href="words/">例文で読む京ことば</a>
+        <a href="words/directions/">京都の住所の読み方</a>
+        <a href="guide/" lang="en">Travel Guide</a>
+        <a href="guide/de/" lang="de">Reiseführer</a>
+      </nav>
+      <nav aria-label="ご案内">
+        <h2>ご案内</h2>
+        <a href="support.html">サポート</a>
+        <a href="support.html#support-en" lang="en">English support</a>
+        <a href="privacy.html">プライバシーポリシー</a>
+        <a href="terms.html">利用規約</a>
+        <a class="play-link" href="https://play.google.com/store/apps/details?id=com.kokokikaku.kyofreeze&amp;hl=ja&amp;gl=JP">Android版を見る ↗</a>
+      </nav>
     </div>
-    京ふれーず ～洛中リアル・京ことば辞典～ — 京ことばを、直訳と意訳で。<br>
-    <p><strong>12月23日</strong>　分類で絞り込み、絵札と一覧を切り替えて探せるようになりました。　「ろおじ」「辻子」「数珠まわし」など、町の暮らしを描いた13枚の絵札が加わりました。</p>
-    <p>Google Playで購入したプレミアムの復元手順は<a href="support.html#support-en" lang="en">English support</a>でもご覧いただけます。</p>
-    <p>Android版のGoogle Play掲載情報を更新しました。 <a href="https://play.google.com/store/apps/details?id=com.kokokikaku.kyofreeze&amp;hl=ja&amp;gl=JP">Google Playで京ふれーずを見る</a></p>
-    <a href="support.html">サポート</a> · <a href="privacy.html">プライバシーポリシー</a> · <a href="terms.html">利用規約</a><br>
-    <div class="copy">© 2026 <a href="https://kokokikaku.com/">ここ企画</a>　京ふれーず</div>
+    <div class="colophon">
+      <p>「意訳」では京ことばの含みをユーモアを交えて紹介しています。意味合いは話す人や場面によって変わります。</p>
+      <a href="https://kokokikaku.com/">© 2026 ここ企画</a>
+    </div>
   </div>
 </footer>
 
@@ -1405,6 +1429,16 @@ function setView(view,updateHash=true){
   }
 }
 viewBtns.forEach(btn=>btn.addEventListener("click",()=>setView(btn.dataset.view)));
+document.querySelectorAll('.evening a[href^="#"]').forEach(link=>{
+  link.addEventListener("click",event=>{
+    if(event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
+    event.preventDefault();
+    const view = link.hash.slice(1);
+    if (activeView !== view) setView(view);
+    else window.scrollTo({top:0,behavior:"instant"});
+    main.focus({preventScroll:true});
+  });
+});
 const siteSettings = document.getElementById("siteSettings");
 const largeReading = document.getElementById("largeReading");
 const readingPreference = "kyofreeze-large-reading";
