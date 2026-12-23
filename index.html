@@ -1864,7 +1864,7 @@ function renderQuiz(){
     const score=quizState.score;
     const {title,phrase:message,level}=notebook.rank(score);
     quizCardEl.innerHTML=`
-      <div class="quiz-result">
+      <div class="quiz-result" tabindex="-1">
         <div class="big">${score}/${total}</div>
         <h3>Lv.${level}　${title}</h3>
         <p>${message}</p>
@@ -1886,7 +1886,7 @@ function renderQuiz(){
     <div class="quiz-progress" aria-hidden="true"><span style="width:${progress}%"></span></div>
     <div class="quiz-question">
       <span class="mode">${q.cat}</span>
-      <h3>${q.term}</h3>
+      <h3 tabindex="-1">${q.term}</h3>
       <p>${q.prompt}</p>
     </div>
     <div class="quiz-options">
@@ -1895,7 +1895,7 @@ function renderQuiz(){
         return `<button class="quiz-option${cls}" type="button" data-quiz-answer="${encodeURIComponent(opt)}" ${quizState.answered?"disabled":""}>${opt}</button>`;
       }).join("")}
     </div>
-    <div class="quiz-feedback">${quizState.answered ? `<b>${quizState.selected===q.answer?"正解":"惜しい"}</b><br>${q.why}` : "答えを選ぶと、ことはがニュアンスをひとこと解説します。"}</div>
+    <div class="quiz-feedback" tabindex="-1">${quizState.answered ? `<b>${quizState.selected===q.answer?"正解":"惜しい"}</b><br>${q.why}` : "答えを選ぶと、ことはがニュアンスをひとこと解説します。"}</div>
     <div class="quiz-actions">
       <button class="quiz-main-btn" type="button" data-quiz-next ${quizState.answered?"":"disabled"}>${quizState.index+1===total?"結果を見る":"次の問題へ"}</button>
       <button class="quiz-sub-btn" type="button" data-quiz-open="${encodeURIComponent(q.term)}">辞典で見る</button>
@@ -1909,6 +1909,7 @@ function answerQuiz(answer){
   if(answer===q.answer) quizState.score += 1;
   else notebook.miss(q.term);
   renderQuiz();
+  quizCardEl.querySelector(".quiz-feedback")?.focus();
 }
 async function shareQuizResult(){
   if(!quizState) return;
@@ -2039,9 +2040,10 @@ quizCardEl.addEventListener("click",e=>{
     quizState.answered=false;
     quizState.selected=null;
     renderQuiz();
+    quizCardEl.querySelector(".quiz-question h3, .quiz-result")?.focus();
     return;
   }
-  if(e.target.closest("[data-quiz-restart]")){startQuiz();return;}
+  if(e.target.closest("[data-quiz-restart]")){startQuiz();quizCardEl.querySelector(".quiz-question h3")?.focus();return;}
   if(e.target.closest("[data-quiz-share]")){shareQuizResult();return;}
   if(e.target.closest("[data-quiz-dict]")){
     setView("notebook");
