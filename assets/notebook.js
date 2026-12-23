@@ -39,6 +39,59 @@ function createNotebook(terms, open) {
   }
   const warning = "記録を保存できません。ブラウザの保存設定や空き容量をご確認ください。";
   let state = {saved:[],review:[],best:null,pose:"pose"};
+  const destination = location.origin === "https://kyofreeze.kokokikaku.com";
+  const legacy = "https://studio8080.github.io";
+  let transferTab = null;
+  if (destination) window.addEventListener("message", event => {
+    if (!transferTab || event.source !== transferTab || event.origin !== legacy ||
+        event.data?.format !== key || book.classList.contains("is-hidden")) return;
+    const incoming = event.data.data;
+    const result = book.querySelector("#move-result");
+    result.closest("details").open = true;
+    const confirmMove = book.querySelector("#move-confirm");
+    confirmMove.hidden = true;
+    let previous, merged;
+    try {
+      validate(incoming);
+      previous = localStorage.getItem(key);
+      const current = previous === null ? load() : JSON.parse(previous);
+      validate(current);
+      const combine = field => [...new Set([...current[field], ...incoming[field]])];
+      merged = {
+        saved:combine("saved"), review:combine("review"),
+        best:current.best === null ? incoming.best : Math.max(current.best, incoming.best ?? 0),
+        pose:current.pose === "pose" ? incoming.pose : current.pose
+      };
+      if (merged.saved.length > 12 || merged.review.length > 8) {
+        result.textContent = "合わせると保存札12枚または復習札8枚を超えます。記録は変更していません。両方をファイルに保存してから、不要な札を整理してください。";
+        return;
+      }
+      validate(merged);
+    } catch {
+      result.textContent = "記録を確認できません。元の記録は変更していません。ファイルでの引き継ぎもご利用ください。";
+      return;
+    }
+    result.textContent = `今の記録と合わせて保存札${merged.saved.length}枚、復習札${merged.review.length}枚、最高点${merged.best ?? "未記録"}、着せ替えは「${outfits.find(([id])=>id===merged.pose)[1]}」になります。`;
+    confirmMove.hidden = false;
+    confirmMove.focus();
+    confirmMove.onclick = () => {
+      confirmMove.hidden = true;
+      try {
+        if (localStorage.getItem(key) !== previous) {
+          result.textContent = "確認中に記録が変わりました。旧サイトからもう一度送ってください。";
+          return;
+        }
+        localStorage.setItem(key, JSON.stringify(merged));
+      } catch { result.textContent = warning; return; }
+      transferTab = null;
+      refresh();
+      show(true);
+      const done = book.querySelector("#move-result");
+      done.closest("details").open = true;
+      done.textContent = "引き継ぎました。旧サイトにも元の記録が残っています。";
+      done.focus();
+    };
+  });
   function refresh() {
     try { state = load(); status.textContent = ""; }
     catch { status.textContent = "ことは帖を読み込めません。元の記録は上書きしません。"; }
@@ -87,6 +140,7 @@ function createNotebook(terms, open) {
     return terms[(seed*17+11)%terms.length];
   }
   function show(visible) {
+    transferTab = null;
     book.classList.toggle("is-hidden", !visible);
     if (!visible) return;
     const focus = book.contains(document.activeElement) ? document.activeElement.id : "";
@@ -107,6 +161,15 @@ function createNotebook(terms, open) {
           <p>京ふれーずは新しいアドレスに移ります。保存札、復習札、検定の最高点、着せ替えを、今のうちにファイルに残せます。元の記録もこのブラウザに残ります。</p>
           <button type="button" id="move-save">ことは帖をファイルに保存</button>
         </aside>` : ""}
+      ${destination ? `
+        <details class="move-book" ${!saved.length && !review.length && best === null ? "open" : ""}>
+          <summary>旧サイトからことは帖を引き継ぐ</summary>
+          <p>以前と同じブラウザで、別タブの「新しい京ふれーずへ送る」を押してください。ここに戻って内容を確認すると、今の記録とまとめられます。</p>
+          <button type="button" id="move-open">旧サイトの記録を開く ↗</button>
+          <p tabindex="-1" role="status" id="move-result"></p>
+          <button type="button" id="move-confirm" hidden>この内容で引き継ぐ</button>
+          <p>別の端末からは、下の「バックアップ・引き継ぎ」で保存したファイルを読み込めます。</p>
+        </details>` : ""}
       <div class="journal-shelves">
         <section><h3>保存札 <small>${saved.length} / 12</small></h3><div id="saved-slips"></div></section>
         <section><h3 id="review-title" tabindex="-1">復習札 <small>${review.length} / 8</small></h3><div id="review-slips"></div></section>
@@ -144,6 +207,19 @@ function createNotebook(terms, open) {
       } catch { report("書き出せませんでした。記録とブラウザの設定をご確認ください。"); }
     };
     book.querySelector("#import-book").onclick = () => picker.click();
+    const move = book.querySelector("#move-open");
+    if (move) move.onclick = () => {
+      const url = legacy + "/kyofreeze-transfer/";
+      book.querySelector("#move-confirm").hidden = true;
+      if (!transferTab || transferTab.closed) transferTab = window.open(url, "_blank");
+      if (transferTab) transferTab.focus();
+      else {
+        const link = document.createElement("a");
+        link.href = url;
+        link.textContent = "別タブを開けない場合は、旧サイトでファイルに保存";
+        book.querySelector("#move-result").replaceChildren(link);
+      }
+    };
     const save = book.querySelector("#move-save");
     if (save) save.onclick = () => {
       book.querySelector(".transfer").open = true;

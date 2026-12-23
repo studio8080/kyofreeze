@@ -1195,31 +1195,28 @@ html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
 .travel-link { display:inline-flex; min-height:44px; align-items:center; padding:5px 12px; border:1px solid #937354; border-radius:10px; color:#3c4438; background:#fff9eb; font-weight:800; text-decoration:underline; text-underline-offset:3px; }
 .travel-link:focus-visible { outline:3px solid #315c75; outline-offset:3px; }
 </style>
-<link rel="stylesheet" href="assets/notebook.css?v=20261223-transfer">
+<link rel="stylesheet" href="assets/notebook.css?v=20261223-web1">
+<link rel="stylesheet" href="assets/browser.css?v=20261223">
 </head>
 <body>
-
-<header>
-  <div class="wrap hbar">
-    <div class="logo">
-      <div class="mark">
-        <img src="assets/icons/app-icon-512.png" alt="" width="44" height="44">
-      </div>
-      <div><b>京ふれーず</b><small>RAKUCHU REAL</small></div>
-    </div>
-    <div class="header-copy" aria-label="直訳と意訳で、京の空気をめくる">
-      <span>直訳と意訳で、</span>
-      <span>京の空気をめくる</span>
-    </div>
-    <div class="header-actions">
-      <button class="share-site-btn header-share" id="shareSite" type="button" aria-label="この辞典を共有">共有</button>
-      <button class="share-site-btn header-settings" id="openSettings" type="button" aria-label="設定"
-        aria-haspopup="dialog" aria-controls="siteSettings"><span aria-hidden="true">⚙︎</span></button>
+<a href="#dict" class="jump-main" id="jumpMain">本文へ移動</a>
+<header class="masthead">
+  <div class="site-width top-line">
+    <a href="./" class="home-logo"><img src="assets/icons/app-icon-512.png" alt="" width="42" height="42">京ふれーず</a>
+    <nav aria-label="主なページ" class="primary-nav">
+      <button type="button" data-view="dict">京ことば辞典</button>
+      <button type="button" data-view="map">洛中地図</button>
+      <button type="button" data-view="quiz">はんなり検定</button>
+      <button type="button" data-view="notebook">ことは帖</button>
+    </nav>
+    <div class="menu-tools">
+      <a href="guide/" lang="en" class="globe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>Travel Guide</a>
+      <button id="shareSite" type="button" aria-label="この辞典を共有" title="共有"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10H4v11h16V10h-2M12 15V3m-5 5 5-5 5 5"/></svg></button>
+      <button id="openSettings" type="button" aria-label="設定" title="設定" aria-haspopup="dialog" aria-controls="siteSettings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button>
     </div>
   </div>
 </header>
-
-<main class="wrap">
+<main id="mainContent" tabindex="-1">
   <dialog class="site-settings" id="siteSettings" aria-labelledby="settingsTitle">
     <div class="site-settings-head">
       <h2 id="settingsTitle">設定</h2>
@@ -1233,50 +1230,44 @@ html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
     </nav>
     <label><input type="checkbox" id="largeReading">辞典カードの文字を大きくする</label>
   </dialog>
-  <section class="hero">
-    <div class="guide-entry">
-      <span class="volume">京ことば 142語・全8分類</span>
-      <a class="travel-link" href="guide/" lang="en">Travel guide · 15言語</a>
-    </div>
-    <div class="hero-art">
-      <div class="hero-copy">
-        <h1 class="hero-title"><span class="title-sub">京ことば辞典</span></h1>
-        <p class="hero-lead">「よう言わんわ」って、どんな気持ち？　直訳と意訳を読み比べて、気になる札は「ことは帖」に残せます。</p>
-      </div>
-      <img class="hero-character" src="assets/characters/kotoha-pose.webp" alt="" loading="eager">
-      <div class="hero-name" aria-label="案内役 ことは"><small>案内役</small><b>ことは</b></div>
-      <div class="hero-stage" aria-hidden="true">
-        <img class="hero-illustration" src="assets/hero/kyoto-town-pop.png" alt="" loading="eager">
-        <span class="hero-shine"></span>
-      </div>
-    </div>
-  </section>
-
-  <div class="view-tools" id="viewTools">
-    <div class="view-switch" aria-label="表示切り替え">
-      <button class="view-btn on" type="button" data-view="dict">辞典カード</button>
-      <button class="view-btn" type="button" data-view="map">洛中地図</button>
-      <button class="view-btn" type="button" data-view="quiz">はんなり検定</button>
-      <button class="view-btn" type="button" data-view="notebook">ことは帖</button>
-    </div>
-    <div class="search">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7C7361" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-      <input id="q" type="search" aria-label="京ことばを検索" placeholder="京ことばを検索（例：ぶぶ漬け、おおきに、よう言わんわ…）" autocomplete="off">
-    </div>
-  </div>
-
   <section id="dictView">
-    <section class="trend">
-      <div class="tlabel"><span class="dot"></span> まずはこの京ことばから</div>
-      <div class="chips" id="chips"></div>
-    </section>
-
-    <nav class="word-links" aria-label="京ことばの読み物"><a href="words/">例文で読む京ことば</a><a href="words/directions/">京都の住所の読み方</a></nav>
-    <div class="tabs" id="tabs"></div>
-    <section class="grid" id="grid"></section>
+    <div class="panorama">
+      <div class="site-width foreword">
+        <div class="town"><img src="assets/travel-town.webp" alt="" width="800" height="427" fetchpriority="high"></div>
+        <img src="assets/characters/kotoha-pose.webp" class="hero-character" alt="案内役のことは" width="220" height="300">
+        <div class="opening">
+          <p class="kicker-web">洛中の暮らしから　全142語</p>
+          <h1>京ことば<span>辞典</span></h1>
+          <p class="intro-web">京都で耳にしたあのひと言、どんな意味どす？</p>
+          <form id="lookup" role="search">
+            <input type="search" id="q" placeholder="ことば・読み・意味・例文で検索" aria-label="京ことばを検索" autocomplete="off">
+            <button type="submit" aria-label="検索結果へ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg></button>
+          </form>
+          <div id="chips" aria-label="おすすめの検索語"></div>
+        </div>
+      </div>
+    </div>
+    <div class="site-width library">
+      <aside class="index-rail">
+        <h2>分類から探す</h2>
+        <div id="tabs" role="group" aria-label="分類"></div>
+        <label class="small-filter">分類<select id="categoryPicker" aria-label="分類を選ぶ"></select></label>
+        <nav aria-label="京ことばの読み物" class="reading-links"><a href="words/">例文で読む京ことば</a><a href="words/directions/">京都の住所の読み方</a></nav>
+      </aside>
+      <section class="shelves" aria-label="ことばの一覧">
+        <div class="shelf-controls">
+          <h2 id="resultTitle" aria-live="polite" tabindex="-1">絵札をめくる</h2>
+          <button type="button" id="resetSearch" hidden>条件をクリア</button>
+          <div role="group" aria-label="表示形式" class="layout-buttons">
+            <button type="button" aria-pressed="true" id="tiles" aria-label="絵札表示"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" stroke="none" d="M2 2h7v7H2zM11 2h7v7h-7zM2 11h7v7H2zM11 11h7v7h-7z"/></svg>絵札</button>
+            <button type="button" aria-pressed="false" id="rows" aria-label="一覧表示"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16"/></svg>一覧</button>
+          </div>
+        </div>
+        <section class="grid" id="grid"></section>
+      </section>
+    </div>
   </section>
-
-  <section class="map-view is-hidden" id="mapView">
+  <section class="site-width map-view is-hidden" id="mapView">
     <div class="map-head">
       <h2>洛中ことば地図</h2>
       <p>テーマを選び、地図の番号と同じ札を開きます。</p>
@@ -1302,7 +1293,7 @@ html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
     <div class="rakuchu-map">
       <div>
         <div class="map-canvas" id="mapCanvas" aria-label="洛中地図のフレーズピン">
-          <img src="assets/map/rakuchu-map-current-pop.png" alt="" loading="lazy">
+          <img src="assets/travel-map.webp" alt="" loading="lazy">
         </div>
         <div class="map-stop-list" id="mapStopList" aria-label="テーマ内の札"></div>
       </div>
@@ -1310,7 +1301,7 @@ html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
     </div>
   </section>
 
-  <section class="quiz-view is-hidden" id="quizView">
+  <section class="site-width quiz-view is-hidden" id="quizView">
     <div class="quiz-shell">
       <div class="quiz-inner">
         <div class="quiz-intro">
@@ -1328,7 +1319,7 @@ html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
       </div>
     </div>
   </section>
-  <section id="notebook" class="is-hidden" aria-label="ことは帖"></section>
+  <section id="notebook" class="site-width is-hidden" aria-label="ことは帖"></section>
   <p id="record-message" role="status"></p>
 </main>
 
@@ -1342,7 +1333,7 @@ html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
       ※ 本アプリの「意訳」は、京ことばや京都ローカル表現に含まれるニュアンスをユーモアを交えて表現したものです。すべての京都の方が同じ意図で使うわけではありません。京ことばの奥ゆかしさを楽しむための読み物としてお使いください。
     </div>
     京ふれーず ～洛中リアル・京ことば辞典～ — 京ことばを、直訳と意訳で。<br>
-    <p><strong>12月23日</strong>　「ろおじ」「辻子」「数珠まわし」など、町の暮らしを描いた13枚の絵札が加わりました。</p>
+    <p><strong>12月23日</strong>　分類で絞り込み、絵札と一覧を切り替えて探せるようになりました。　「ろおじ」「辻子」「数珠まわし」など、町の暮らしを描いた13枚の絵札が加わりました。</p>
     <p>Google Playで購入したプレミアムの復元手順は<a href="support.html#support-en" lang="en">English support</a>でもご覧いただけます。</p>
     <p>Android版のGoogle Play掲載情報を更新しました。 <a href="https://play.google.com/store/apps/details?id=com.kokokikaku.kyofreeze&amp;hl=ja&amp;gl=JP">Google Playで京ふれーずを見る</a></p>
     <a href="support.html">サポート</a> · <a href="privacy.html">プライバシーポリシー</a> · <a href="terms.html">利用規約</a><br>
@@ -1351,7 +1342,7 @@ html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
 </footer>
 
 <script src="assets/data/terms-data.js?v=20261214"></script>
-<script src="assets/notebook.js?v=20261223-transfer"></script>
+<script src="assets/notebook.js?v=20261223-web1"></script>
 <script>
 const CATS = {
   greet:{label:"あいさつ・語尾", seal:"礼", css:"pop-aqua"},
@@ -1380,11 +1371,12 @@ const chipsEl = document.getElementById("chips");
 const dictViewEl = document.getElementById("dictView");
 const mapViewEl = document.getElementById("mapView");
 const quizViewEl = document.getElementById("quizView");
-const viewToolsEl = document.getElementById("viewTools");
+const main = document.getElementById("mainContent");
+document.getElementById("jumpMain").onclick = e => {e.preventDefault(); main.focus();};
 const mapCanvasEl = document.getElementById("mapCanvas");
 const mapPanelEl = document.getElementById("mapPanel");
 const quizCardEl = document.getElementById("quizCard");
-const viewBtns = document.querySelectorAll("[data-view]");
+const viewBtns = document.querySelectorAll(".primary-nav [data-view]");
 let quizState = null;
 
 function viewFromHash(){
@@ -1403,7 +1395,7 @@ function setView(view,updateHash=true){
   dictViewEl.classList.toggle("is-hidden",activeView!=="dict");
   mapViewEl.classList.toggle("is-hidden",activeView!=="map");
   quizViewEl.classList.toggle("is-hidden",activeView!=="quiz");
-  viewToolsEl.classList.toggle("quiz-on",activeView!=="dict");
+  if (updateHash) window.scrollTo({top:0,behavior:"instant"});
   if(activeView==="map") renderMap();
   if(activeView==="quiz" && !quizState) startQuiz();
   if(updateHash){
@@ -1440,31 +1432,79 @@ largeReading.addEventListener("change",()=>{
 });
 window.addEventListener("hashchange",()=>setView(viewFromHash(),false));
 
-/* ------- tabs ------- */
-const tabDefs = [["all","すべて",""]].concat(Object.keys(CATS).map(k=>[k,CATS[k].label,CATS[k].seal]));
-tabsEl.innerHTML = tabDefs.map(([id,label,emo])=>
-  `<button class="tab${id==="all"?" on":""}" data-tab="${id}">${emo?emo+" ":""}${label}</button>`).join("");
-tabsEl.addEventListener("click",e=>{
-  const b=e.target.closest(".tab"); if(!b) return;
-  activeTab=b.dataset.tab;
-  tabsEl.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t===b));
+/* Web dictionary */
+const qInput = document.getElementById("q");
+const picker = document.getElementById("categoryPicker");
+const resultTitle = document.getElementById("resultTitle");
+const resetSearch = document.getElementById("resetSearch");
+const categories = [["all", "すべて", "全"], ...Object.entries(CATS).map(([id,c])=>[id,c.label,c.seal])];
+const highlights = ["ねき","きばる","炊いたん","ろおじ"];
+function priority(term){
+  const position=highlights.indexOf(term.k);
+  return position<0 ? highlights.length : position;
+}
+for(const [id,label,seal] of categories){
+  const count = id==="all" ? D.length : D.filter(d=>d.c===id).length;
+  const button=document.createElement("button");
+  button.type="button";
+  button.dataset.tab=id;
+  button.innerHTML=`<span aria-hidden="true">${seal}</span>${label}<small>${count}</small>`;
+  tabsEl.append(button);
+  picker.add(new Option(label+"（"+count+"）",id));
+}
+function syncFilters(count){
+  for(const btn of tabsEl.children) btn.setAttribute("aria-pressed",String(btn.dataset.tab===activeTab));
+  picker.value=activeTab;
+  resetSearch.hidden=!query && activeTab==="all";
+  resultTitle.textContent = resetSearch.hidden ? "絵札をめくる" :
+    (query ? "検索結果" : CATS[activeTab].label)+"　"+count+"語";
+}
+function chooseCategory(id){
+  activeTab=id;
   render();
+  if(document.querySelector(".shelves").getBoundingClientRect().top<80)
+    document.querySelector(".library").scrollIntoView({block:"start"});
+}
+picker.onchange=()=>chooseCategory(picker.value);
+tabsEl.onclick=e=>{
+  const b=e.target.closest("[data-tab]");
+  if(b) chooseCategory(b.dataset.tab);
+};
+resetSearch.onclick=()=>{qInput.value=query="";chooseCategory("all");qInput.focus();};
+const layouts = ["tiles","rows"].map(id=>document.getElementById(id));
+function layout(id){
+  gridEl.dataset.layout=id;
+  layouts.forEach(b=>b.setAttribute("aria-pressed",String(b.id===id)));
+}
+layouts.forEach(b=>b.onclick=()=>{
+  layout(b.id);
+  try {localStorage.setItem("kyofreeze.layout",b.id);} catch {}
 });
-
-/* ------- trending chips ------- */
-const trending = ["ぶぶ漬けでもどうどす","おおきに","よう言わんわ","ええ時計してはりますなぁ","なおす","はんなり","考えときます","おいでやす"];
-chipsEl.innerHTML = trending.map(t=>`<button class="chip" data-q="${t}">${t}</button>`).join("");
-chipsEl.addEventListener("click",e=>{
-  const b=e.target.closest(".chip"); if(!b) return;
+try { if(localStorage.getItem("kyofreeze.layout")==="rows") layout("rows"); } catch {}
+function goResults(){
+  resultTitle.focus({preventScroll:true});
+  document.querySelector(".library").scrollIntoView({block:"start"});
+}
+document.getElementById("lookup").onsubmit=e=>{e.preventDefault();goResults();};
+chipsEl.innerHTML = ["おおきに","いけず","ろおじ","はんなり"].map(t=>`<button type="button" data-q="${t}">${t}</button>`).join("");
+chipsEl.onclick=e=>{
+  const b=e.target.closest("[data-q]");
+  if(!b)return;
   activeTab="all";
-  tabsEl.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.tab==="all"));
-  document.getElementById("q").value=b.dataset.q;
-  query=b.dataset.q; render();
-  document.querySelector(".tabs").scrollIntoView({behavior:"smooth",block:"start"});
+  query=qInput.value=b.dataset.q;
+  render();
+  goResults();
+};
+qInput.oninput=()=>{query=qInput.value.trim();render();};
+document.addEventListener("keydown",e=>{
+  if (e.key!=="/" || e.isComposing || e.ctrlKey || e.metaKey || e.altKey ||
+      e.target.closest("input,select,textarea,[contenteditable]") ||
+      document.querySelector("dialog[open],.mback.open")) return;
+  e.preventDefault();
+  if(activeView!=="dict")setView("dict");
+  qInput.focus();
+  qInput.select();
 });
-
-/* ------- search ------- */
-document.getElementById("q").addEventListener("input",e=>{query=e.target.value.trim();render();});
 
 /* ------- render ------- */
 function normalizeSearch(text){
@@ -1699,31 +1739,36 @@ function monSVG(d){
     <g transform="rotate(${rotate} 75 75)">${motifBody(kind,v)}</g>
   </svg>`;
 }
-function monHTML(d){
+function monHTML(d, preview=false){
   const src = ILLUSTRATIONS[d.k];
-  if(src) return `<span class="mon illus"><img src="${src}" alt="" loading="lazy"></span>`;
+  if(src){
+    const thumbnail = src.replace("illustrations/", "thumbs/").replace(/\.png$/, ".webp");
+    return `<span class="mon illus"><img src="${src}" ${preview ? `srcset="${thumbnail}"` : ""} width="640" height="640" alt="" decoding="async" loading="lazy"></span>`;
+  }
   return `<span class="mon">${monSVG(d)}</span>`;
 }
 function cardHTML(d){
   const lead = "直訳";
   const body = d.choku;
   const cat=CATS[d.c];
-  return `<article class="card" style="--cc:var(--${cat.css})" data-cat="${d.c}" data-k="${encodeURIComponent(d.k)}" tabindex="0" role="button" aria-label="${d.k}の詳細を開く">
-    <span class="inner">
+  return `<article class="card" style="--cc:var(--${cat.css})" data-cat="${d.c}" data-k="${encodeURIComponent(d.k)}">
+    <button class="inner" type="button" aria-label="${d.k}の詳細を開く">
       <span class="seal"><span>${cat.seal}</span></span>
       <span class="rank">${HANNARI[d.h].replace("レベル","")}</span>
-      ${monHTML(d)}
+      ${monHTML(d,true)}
       <span class="term">${termLines(d.k)}</span>
       <span class="yomi">${d.y}</span>
       <span class="rule"></span>
       <span class="line"><span class="lead">${lead}</span><span class="txt">${body}</span></span>
       <span class="beans"><span class="lb">はんなり</span>${beansHTML(d.h)}</span>
-    </span>
-    <button class="card-share" type="button" data-share="${encodeURIComponent(d.k)}" aria-label="${d.k}をSNSで共有">共有</button>
+    </button>
+    <button type="button" class="card-share" data-share="${encodeURIComponent(d.k)}" aria-label="${d.k}をSNSで共有" title="共有"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10H4v11h16V10h-2M12 15V3m-5 5 5-5 5 5"/></svg></button>
   </article>`;
 }
 function render(){
   const list = D.filter(matches);
+  syncFilters(list.length);
+  if(activeTab==="all" && !query) list.sort((a,b)=>priority(a)-priority(b));
   if(!list.length){
     gridEl.innerHTML=`<div class="empty"><span class="big"></span>そのお言葉は、まだ辞典におへんなあ。<br>別の京ことばで探してみておくれやす。<br><a href="words/">例文から京ことばを探す</a></div>`;
     return;
@@ -1731,11 +1776,11 @@ function render(){
   // カテゴリ別セクション（すべて表示 & 検索なしのとき）
   if(activeTab==="all" && !query){
     let html="";
-    for(const c of Object.keys(CATS)){
+    for(const c of ["neighborhood",...Object.keys(CATS).filter(k=>k!=="neighborhood")]){
       const items=list.filter(d=>d.c===c);
       if(!items.length) continue;
       const closed=collapsedCats.has(c) && items.length>4;
-      const countLabel=items.length>4 ? (closed ? `4/${items.length}語 表示` : `${items.length}語 すべて表示`) : `${items.length}語`;
+      const countLabel=closed ? `全${items.length}語を見る` : "折りたたむ";
       const expandable=items.length>4;
       html+=`<section class="cat-section${expandable?" expandable":""}${closed?" collapsed":""}" data-cat-section="${c}" style="--cc:var(--${CATS[c].css})">
         <button class="sechead" type="button" ${expandable?`data-collapse="${c}" aria-expanded="${!closed}"`:"aria-expanded=\"true\""}>
@@ -1824,7 +1869,7 @@ function closeModal(){
   document.querySelectorAll("main,header,footer").forEach(el=>el.inert=false);
   opener?.focus({preventScroll:true});
   if(scrollToOpener) opener?.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"});
-  if(activeView==="notebook") notebook.show(true);
+  if(activeView==="notebook") {const oldId=opener?.id;notebook.show(true);if(oldId)document.getElementById(oldId)?.focus({preventScroll:true});}
 }
 function shareText(d){
   return `京ことば「${d.k}」\n直訳: ${d.choku}\n意訳: ${d.honne}\n#京ふれーず`;
@@ -2017,6 +2062,7 @@ function showMapSpot(k){
     });
   }
   mapPanelEl.innerHTML=`
+    ${monHTML(d,true)}
     <span class="seal-mini">${CATS[d.c].seal}</span>
     <h3>${d.k}</h3>
     <div class="yomi">${d.y}</div>
@@ -2080,13 +2126,6 @@ gridEl.addEventListener("click",e=>{
   const c=e.target.closest(".card"); if(!c) return;
   openModal(decodeURIComponent(c.dataset.k));
 });
-gridEl.addEventListener("keydown",e=>{
-  if(e.key!=="Enter" && e.key!==" ") return;
-  if(e.target.closest("[data-share]")) return;
-  const c=e.target.closest(".card"); if(!c) return;
-  e.preventDefault();
-  openModal(decodeURIComponent(c.dataset.k));
-});
 document.getElementById("shareSite").addEventListener("click",shareSite);
 modal.addEventListener("click",e=>{
   if(e.target.closest(".close")){closeModal();return;}
@@ -2112,7 +2151,7 @@ if (D.some(t => t.k === selectedTerm)) {
       render();
       returnTarget=getCard();
     }
-    returnTarget ||= document.querySelector("#dictView #q");
+    returnTarget = returnTarget?.querySelector(".inner") || document.getElementById("q");
   }
   openModal(selectedTerm, returnTarget);
   const current = new URL(location.href);

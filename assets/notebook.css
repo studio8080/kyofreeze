@@ -1,3 +1,5 @@
+#notebook .move-book [hidden]{display:none}
+#notebook .move-book summary{cursor:pointer;font-weight:700}
 #notebook{
   max-width:880px;margin:24px auto 48px;padding:clamp(14px,3vw,36px);
   color:#4a3729;background:#fff9ed url("materials/kozo-washi.jpg") center/384px;
