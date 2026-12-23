@@ -22,10 +22,10 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="京ふれーず">
 <meta property="og:locale" content="ja_JP">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
-<link rel="manifest" href="manifest.json">
-<meta property="og:image" content="https://kyofreeze.kokokikaku.com/assets/icons/app-icon-512.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png?v=2">
+<link rel="manifest" href="manifest.json?v=2">
+<meta property="og:image" content="https://kyofreeze.kokokikaku.com/assets/icons/app-icon-512.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
@@ -1203,13 +1203,13 @@ html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
 .travel-link:focus-visible { outline:3px solid #315c75; outline-offset:3px; }
 </style>
 <link rel="stylesheet" href="assets/notebook.css?v=20261223-web1">
-<link rel="stylesheet" href="assets/browser.css?v=20261223-world">
+<link rel="stylesheet" href="assets/browser.css?v=20261223-full">
 </head>
 <body>
 <a href="#dict" class="jump-main" id="jumpMain">本文へ移動</a>
 <header class="masthead">
   <div class="site-width top-line">
-    <a href="./" class="home-logo"><img src="assets/icons/app-icon-512.png" alt="" width="42" height="42"><span>京ふれーず<small lang="en">Kyoto Phrasebook</small></span></a>
+    <a href="./" class="home-logo"><img src="assets/icons/apple-touch-icon.png?v=2" alt="" width="42" height="42"><span>京ふれーず<small lang="en">Kyoto Phrasebook</small></span></a>
     <nav aria-label="主なページ" class="primary-nav">
       <button type="button" data-view="dict"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15M6 9v5m3-4v6m6-6v6m3-7v5"/></svg>京ことば辞典</button>
       <button type="button" data-view="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 2v13l6-2 8 2 6-2V7l-3 1M8 11v8m8-3v5M18 6c0 3-4 7-4 7s-4-4-4-7a4 4 0 1 1 8 0Z"/><circle cx="14" cy="6" r="1"/></svg>洛中地図</button>
@@ -1412,8 +1412,10 @@ html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
 <script src="assets/travel-copy.js"></script>
 <script src="assets/data/languages.js"></script>
 <script src="assets/data/meanings.js"></script>
-<script src="assets/browser-language.js"></script>
-<script src="assets/notebook.js?v=20261223-world"></script>
+<script src="assets/data/pages.js"></script>
+<script src="assets/data/context.js"></script>
+<script src="assets/browser-language.js?v=20261223-full"></script>
+<script src="assets/notebook.js?v=20261223-full"></script>
 <script>
 const CATS = {
   greet:{label:"あいさつ・語尾", seal:"礼", css:"pop-aqua"},
@@ -1602,7 +1604,7 @@ function matches(d){
   if(activeTab!=="all" && d.c!==activeTab) return false;
   if(query){
     const q=normalizeSearch(query);
-    const hay=normalizeSearch([d.k,d.y,d.choku,d.honne,d.why,d.scene,meaning(d.k)].join(" "));
+    const hay=normalizeSearch([d.k,d.y,d.choku,d.honne,d.why,d.scene,meaning(d.k),...(japanese?[]:contextFor(d.k))].join(" "));
     if(!hay.includes(q)) return false;
   }
   return true;
@@ -1836,20 +1838,20 @@ function monHTML(d, preview=false){
   return `<span class="mon">${monSVG(d)}</span>`;
 }
 function cardHTML(d){
-  const lead = "直訳";
+  const lead = japanese ? "直訳" : L.meaning;
   const body = japanese ? d.choku : meaning(d.k);
   const cat=CATS[d.c];
   return `<article class="card" style="--cc:var(--${cat.css})" data-cat="${d.c}" data-k="${encodeURIComponent(d.k)}">
     <button class="inner" type="button" aria-label="${japanese ? d.k+'の詳細を開く' : d.k+' · '+body}">
       <span class="seal"><span>${cat.seal}</span></span>
-      <span class="rank">${HANNARI[d.h].replace("レベル","")}</span>
+      <span class="rank">${japanese ? HANNARI[d.h].replace("レベル","") : "Lv."+d.h}</span>
       ${monHTML(d,true)}
       <span class="term" lang="ja">${termLines(d.k)}</span>
       ${japanese ? '' : '<span class="roman" lang="ja-Latn">'+d.y+'</span>'}
       <span class="yomi">${d.y}</span>
       <span class="rule"></span>
       <span class="line"><span class="lead">${lead}</span><span class="txt">${body}</span></span>
-      <span class="beans"><span class="lb">はんなり</span>${beansHTML(d.h)}</span>
+      <span class="beans"><span class="lb">${japanese ? "はんなり" : "Lv."}</span>${beansHTML(d.h)}</span>
     </button>
     <button type="button" class="card-share" data-share="${encodeURIComponent(d.k)}" aria-label="${L.share} · ${d.k}" title="${L.share}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10H4v11h16V10h-2M12 15V3m-5 5 5-5 5 5"/></svg></button>
   </article>`;
@@ -1900,13 +1902,13 @@ function openModal(k,returnTarget){
       <div class="modal-fuda">
         <div class="inner">
           <div class="seal"><span>${cat.seal}</span></div>
-          <div class="rank">${HANNARI[d.h].replace("レベル","")}</div>
+          <div class="rank">${japanese ? HANNARI[d.h].replace("レベル","") : "Lv."+d.h}</div>
           ${monHTML(d).replace('<span class="mon','<div class="mon').replace('</span>','</div>')}
           <div class="term">${termLines(d.k)}</div>
           <div class="yomi">${d.y}</div>
           <div class="rule"></div>
           <div class="line"><span class="lead">${cat.label}</span><span class="txt">${d.scene}</span></div>
-          <div class="beans"><span class="lb">はんなり</span>${beansHTML(d.h)}</div>
+          <div class="beans"><span class="lb">${japanese ? "はんなり" : "Lv."}</span>${beansHTML(d.h)}</div>
         </div>
       </div>
       <div class="modal-body">
@@ -2055,6 +2057,7 @@ function renderQuiz(){
       <button class="quiz-main-btn" type="button" data-quiz-next ${quizState.answered?"":"disabled"}>${quizState.index+1===total?L.results:L.next}</button>
       <button class="quiz-sub-btn" type="button" data-quiz-open="${encodeURIComponent(q.term)}">${japanese?"辞典で見る":L.dict}</button>
     </div>`;
+  if(!japanese && quizState.answered) appendContext(quizCardEl.querySelector(".quiz-feedback"),q.term);
 }
 function answerQuiz(answer){
   if(!quizState || quizState.answered) return;
@@ -2140,7 +2143,7 @@ function showMapWalk(id){
   mapWalkIntro.textContent=japanese?walk.intro:walkName(id)+" · "+walk.terms.length;
   mapCanvasEl.querySelectorAll(".map-pin").forEach(pin=>pin.remove());
   mapCanvasEl.insertAdjacentHTML("beforeend",walk.terms.map((k,i)=>
-    `<button class="map-pin" type="button" data-map="${encodeURIComponent(k)}" aria-label="地図 ${i+1}、${k}">${i+1}</button>`).join(""));
+    `<button class="map-pin" type="button" data-map="${encodeURIComponent(k)}" aria-label="${L.map} ${i+1}、${k}">${i+1}</button>`).join(""));
   mapStopList.innerHTML=walk.terms.map((k,i)=>
     `<button type="button" data-map="${encodeURIComponent(k)}">${i+1}　${k}</button>`).join("");
   positionMapPins();
@@ -2173,6 +2176,7 @@ function showMapSpot(k){
   if(!japanese){
     const notes=mapPanelEl.querySelector("dl");
     notes.innerHTML='<dt>'+L.meaning+'</dt><dd>'+meaning(d.k)+'</dd><dt lang="ja">日本語</dt><dd lang="ja">'+d.scene+'</dd>';
+    appendContext(notes,d.k);
     mapPanelEl.querySelector("h3").lang="ja";
   }
 }

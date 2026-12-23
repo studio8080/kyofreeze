@@ -77,12 +77,16 @@ ${alternates}
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url(lang)}">
 <meta property="og:image" content="${domain}/assets/travel-town.webp">
-<link rel="icon" href="../../assets/icons/app-icon-512.png">
+<link rel="icon" href="../../assets/icons/favicon-32.png?v=2">
 <link rel="stylesheet" href="../lexicon.css">
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll("<","\\u003c")}</script>
+<link rel="stylesheet" href="../../assets/page-locale.css">
+<script defer src="../../assets/travel-copy.js"></script>
+<script defer src="../../assets/data/languages.js"></script>
+<script defer src="../../assets/page-locale.js" data-page="lexicon"></script>
 </head>
 <body id="top">
-<header><a href="${home}"><img src="../../assets/icons/app-icon-512.png" width="40" height="40" alt=""> <span lang="ja">京ふれーず</span></a>
+<header><a href="${home}"><img src="../../assets/icons/apple-touch-icon.png?v=2" width="40" height="40" alt=""> <span lang="ja">京ふれーず</span></a>
 <a href="../../guide/?lang=${lang}">${esc(g.guideNav)} ↗</a></header>
 <main><div class="lead"><img src="../../assets/characters/kotoha-notebook-writing.webp" alt="" width="140" height="146">
 <h1>${esc(l.title)}</h1><p>${esc(description)}</p>

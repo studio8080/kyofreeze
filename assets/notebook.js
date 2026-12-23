@@ -194,9 +194,11 @@ function createNotebook(terms, open) {
       const put=(selector,value)=>{const el=book.querySelector(selector);if(el)el.textContent=value;};
       put(".wardrobe p",L.best+" "+(best??"—")+" / 10 · Lv."+level+" "+(level<2?L.unlock:""));
       put(".transfer summary",L.backup);
-      put(".transfer p",[L.saved,L.review,L.best,L.outfits].join(" · ")+" — "+L.replace);
+      put(".transfer p",pageText().backup);
       put(".move-book summary",L.move);
-      put(".move-book p",L.move+" → 「新しい京ふれーずへ送る」 → "+L.merge);
+      put(".move-book strong",L.backup);
+      put("#move-save",L.export);
+      put(".move-book p",destination ? pageText().transfer : pageText().backup);
       put(".move-book p:last-child",L.backup+" → "+L.import);
       put("#move-open",L.move+" ↗");
       put("#move-confirm",L.merge);
@@ -309,8 +311,8 @@ function createNotebook(terms, open) {
       b.innerHTML = `<img src="assets/characters/kotoha-${id}.webp" alt="">${name}<small>${id === pose ? "着用中" : b.disabled ? "Lv.2から" : "着替える"}</small>`;
       b.onclick = () => { if (!update(data => { data.pose = id; })) show(true); };
       if(!japanese){
-        b.childNodes[1].textContent=L.outfits+" "+(i+1);
-        b.querySelector("small").textContent=id===pose?"✓":b.disabled?"Lv.2":L.outfits;
+        b.childNodes[1].textContent=[pageText().guide,pageText().walk,pageText().sakura][i];
+        b.querySelector("small").textContent=id===pose?"✓ "+pageText().selected:b.disabled?"Lv.2":pageText().wear;
       }
       book.querySelector(".outfits").append(b);
     });

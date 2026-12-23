@@ -17,7 +17,8 @@
     "android": {
       "package": "com.kokokikaku.kyofreeze",
       "adaptiveIcon": {
-        "backgroundColor": "#FAF6EE",
+        "backgroundColor": "#D9F0E5",
+        "backgroundImage": "./assets/adaptive-background.png",
         "foregroundImage": "./assets/adaptive-icon.png"
       },
       "predictiveBackGestureEnabled": false
