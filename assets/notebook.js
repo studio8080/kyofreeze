@@ -37,7 +37,7 @@ function createNotebook(terms, open) {
     const pose = data.best >= 4 && outfits.some(([id]) => id === data.pose) ? data.pose : "pose";
     return {saved:known(data.saved),review:known(data.review),best:data.best,pose};
   }
-  const warning = "記録を保存できません。ブラウザの保存設定や空き容量をご確認ください。";
+  const warning = () => japanese ? "記録を保存できません。ブラウザの保存設定や空き容量をご確認ください。" : L.error;
   let state = {saved:[],review:[],best:null,pose:"pose"};
   const destination = location.origin === "https://kyofreeze.kokokikaku.com";
   const legacy = "https://studio8080.github.io";
@@ -63,38 +63,39 @@ function createNotebook(terms, open) {
         pose:current.pose === "pose" ? incoming.pose : current.pose
       };
       if (merged.saved.length > 12 || merged.review.length > 8) {
-        result.textContent = "合わせると保存札12枚または復習札8枚を超えます。記録は変更していません。両方をファイルに保存してから、不要な札を整理してください。";
+        result.textContent = japanese?"合わせると保存札12枚または復習札8枚を超えます。記録は変更していません。両方をファイルに保存してから、不要な札を整理してください。":L.error+" "+L.saved+" ≤ 12 · "+L.review+" ≤ 8";
         return;
       }
       validate(merged);
     } catch {
-      result.textContent = "記録を確認できません。元の記録は変更していません。ファイルでの引き継ぎもご利用ください。";
+      result.textContent = japanese?"記録を確認できません。元の記録は変更していません。ファイルでの引き継ぎもご利用ください。":L.error;
       return;
     }
     result.textContent = `今の記録と合わせて保存札${merged.saved.length}枚、復習札${merged.review.length}枚、最高点${merged.best ?? "未記録"}、着せ替えは「${outfits.find(([id])=>id===merged.pose)[1]}」になります。`;
+    if(!japanese) result.textContent = [L.saved+" "+merged.saved.length,L.review+" "+merged.review.length,L.best+" "+(merged.best??"—"),L.outfits+" "+(outfits.findIndex(([id])=>id===merged.pose)+1)].join(" · ");
     confirmMove.hidden = false;
     confirmMove.focus();
     confirmMove.onclick = () => {
       confirmMove.hidden = true;
       try {
         if (localStorage.getItem(key) !== previous) {
-          result.textContent = "確認中に記録が変わりました。旧サイトからもう一度送ってください。";
+          result.textContent = japanese?"確認中に記録が変わりました。旧サイトからもう一度送ってください。":L.error+" "+L.retry;
           return;
         }
         localStorage.setItem(key, JSON.stringify(merged));
-      } catch { result.textContent = warning; return; }
+      } catch { result.textContent = warning(); return; }
       transferTab = null;
       refresh();
       show(true);
       const done = book.querySelector("#move-result");
       done.closest("details").open = true;
-      done.textContent = "引き継ぎました。旧サイトにも元の記録が残っています。";
+      done.textContent = japanese ? "引き継ぎました。旧サイトにも元の記録が残っています。" : "✓ "+L.saved;
       done.focus();
     };
   });
   function refresh() {
     try { state = load(); status.textContent = ""; }
-    catch { status.textContent = "ことは帖を読み込めません。元の記録は上書きしません。"; }
+    catch { status.textContent = japanese?"ことは帖を読み込めません。元の記録は上書きしません。":L.error; }
     document.querySelectorAll(".hero-character, .quiz-kotoha img").forEach(img => {
       img.src = "assets/characters/kotoha-" + state.pose + ".webp";
     });
@@ -108,15 +109,15 @@ function createNotebook(terms, open) {
       refresh();
       return "";
     } catch {
-      status.textContent = warning;
-      return warning;
+      status.textContent = warning();
+      return warning();
     }
   }
   function bind(dialog, term) {
     const button = dialog.querySelector(".save-slip");
     function label() {
       const saved = state.saved.includes(term);
-      button.textContent = saved ? "✓ 保存済み　札を外す" : "＋ ことは帖に保存";
+      button.textContent = saved ? (japanese ? "✓ 保存済み　札を外す" : "✓ "+L.saved+" · "+L.remove) : "＋ "+L.save;
       button.setAttribute("aria-pressed", String(saved));
       return saved;
     }
@@ -125,12 +126,12 @@ function createNotebook(terms, open) {
       const error = update(data => {
         if (saved) data.saved = data.saved.filter(k => k !== term);
         else if (!data.saved.includes(term)) {
-          if (data.saved.length >= 12) return "保存札は12枚までです。ことは帖から不要な札を外してください。";
+          if (data.saved.length >= 12) return japanese?"保存札は12枚までです。ことは帖から不要な札を外してください。":L.saved+" 12 / 12";
           data.saved.unshift(term);
         }
       });
       saved = label();
-      dialog.querySelector(".save-state").textContent = error || (saved ? "ことは帖に保存しました。" : "保存札から外しました。");
+      dialog.querySelector(".save-state").textContent = error || (japanese ? (saved ? "ことは帖に保存しました。" : "保存札から外しました。") : (saved ? "✓ "+L.saved : L.remove+" ✓"));
     };
   }
   function today() {
@@ -149,9 +150,9 @@ function createNotebook(terms, open) {
     const {level,title} = rank(best ?? 0);
     book.innerHTML = `
       <div class="journal-top">
-        <div><h2>ことは帖</h2><p>今日のことば</p>
+        <div><h2>${L.book}</h2><p>${L.today}</p>
           <button id="daily" class="ink" type="button">${word.k} 〉</button>
-          <small>${word.y}</small>
+          <small>${word.y}${japanese?"":" · "+meaning(word.k)}</small>
         </div>
         <img src="assets/characters/kotoha-notebook-writing.webp" alt="">
       </div>
@@ -171,11 +172,11 @@ function createNotebook(terms, open) {
           <p>別の端末からは、下の「バックアップ・引き継ぎ」で保存したファイルを読み込めます。</p>
         </details>` : ""}
       <div class="journal-shelves">
-        <section><h3>保存札 <small>${saved.length} / 12</small></h3><div id="saved-slips"></div></section>
-        <section><h3 id="review-title" tabindex="-1">復習札 <small>${review.length} / 8</small></h3><div id="review-slips"></div></section>
+        <section><h3>${L.saved} <small>${saved.length} / 12</small></h3><div id="saved-slips"></div></section>
+        <section><h3 id="review-title" tabindex="-1">${L.review} <small>${review.length} / 8</small></h3><div id="review-slips"></div></section>
       </div>
       <section class="wardrobe">
-        <h3>ことはの着せ替え</h3>
+        <h3>${L.outfits}</h3>
         <p>${best === null ? "はんなり検定に挑戦してみましょ。" : `検定の最高点　${best} / 10問　Lv.${level}　${title}`}
         ${level < 2 ? "4問正解で羽織を選べます。" : ""}</p>
         <div class="outfits"></div>
@@ -183,12 +184,23 @@ function createNotebook(terms, open) {
       <details class="transfer">
         <summary>ことは帖のバックアップ・引き継ぎ</summary>
         <p>保存札、復習札、検定の最高点、着せ替えをファイルに保存できます。別のブラウザでは、そのファイルを選んで読み込んでください。読み込むと今の記録を置き換えます。</p>
-        <button type="button" id="export-book">ファイルに保存</button>
-        <button type="button" id="import-book">読み込むファイルを選ぶ</button>
+        <button type="button" id="export-book">${L.export}</button>
+        <button type="button" id="import-book">${L.import}</button>
         <input type="file" hidden id="book-file" accept=".json,application/json">
         <p role="status" id="transfer-result"></p>
       </details>
-      <p class="local-note">記録はこのブラウザだけに保存されます。アプリ版とは同期されません。</p>`;
+      <p class="local-note">${L.localOnly}</p>`;
+    if(!japanese){
+      const put=(selector,value)=>{const el=book.querySelector(selector);if(el)el.textContent=value;};
+      put(".wardrobe p",L.best+" "+(best??"—")+" / 10 · Lv."+level+" "+(level<2?L.unlock:""));
+      put(".transfer summary",L.backup);
+      put(".transfer p",[L.saved,L.review,L.best,L.outfits].join(" · ")+" — "+L.replace);
+      put(".move-book summary",L.move);
+      put(".move-book p",L.move+" → 「新しい京ふれーずへ送る」 → "+L.merge);
+      put(".move-book p:last-child",L.backup+" → "+L.import);
+      put("#move-open",L.move+" ↗");
+      put("#move-confirm",L.merge);
+    }
     book.querySelector("#daily").onclick = () => open(word.k);
     const info = book.querySelector("#transfer-result");
     const picker = book.querySelector("#book-file");
@@ -203,8 +215,8 @@ function createNotebook(terms, open) {
         link.download = "kyofreeze-" + Date.now() + ".json";
         link.click();
         setTimeout(() => URL.revokeObjectURL(link.href), 30000);
-        report("ダウンロード先にファイルがあることをご確認ください。");
-      } catch { report("書き出せませんでした。記録とブラウザの設定をご確認ください。"); }
+        report(japanese?"ダウンロード先にファイルがあることをご確認ください。":"↓ "+link.download);
+      } catch { report(japanese?"書き出せませんでした。記録とブラウザの設定をご確認ください。":L.error); }
     };
     book.querySelector("#import-book").onclick = () => picker.click();
     const move = book.querySelector("#move-open");
@@ -216,7 +228,7 @@ function createNotebook(terms, open) {
       else {
         const link = document.createElement("a");
         link.href = url;
-        link.textContent = "別タブを開けない場合は、旧サイトでファイルに保存";
+        link.textContent = japanese?"別タブを開けない場合は、旧サイトでファイルに保存":L.move+" → "+L.export;
         book.querySelector("#move-result").replaceChildren(link);
       }
     };
@@ -237,10 +249,10 @@ function createNotebook(terms, open) {
         if (payload.format !== key) throw new Error();
         validate(payload.data);
         data = payload.data;
-      } catch { report("このファイルは読み込めません。Web版のことは帖から保存したファイルを選んでください。"); return; }
+      } catch { report(japanese?"このファイルは読み込めません。Web版のことは帖から保存したファイルを選んでください。":L.error); return; }
       if (!picker.isConnected || book.classList.contains("is-hidden")) return;
-      if (!confirm(`保存札${data.saved.length}枚、復習札${data.review.length}枚、最高点${data.best ?? "未記録"}。今のことは帖をこの内容に置き換えますか？`)) {
-        report("読み込みを取り消しました。");
+      if (!confirm(japanese ? `保存札${data.saved.length}枚、復習札${data.review.length}枚、最高点${data.best ?? "未記録"}。今のことは帖をこの内容に置き換えますか？` : L.saved+" "+data.saved.length+" · "+L.review+" "+data.review.length+" · "+L.best+" "+(data.best??"—")+"\n"+L.replace)) {
+        report(japanese?"読み込みを取り消しました。":L.import+" ✕");
         return;
       }
       // A confirmed, validated backup replaces the notebook even when the old record cannot be read.
@@ -248,14 +260,14 @@ function createNotebook(terms, open) {
         const {saved, review, best, pose} = data;
         localStorage.setItem(key, JSON.stringify({saved, review, best, pose}));
       } catch {
-        report(warning);
+        report(warning());
         return;
       }
       refresh();
       show(true);
       const transfer = book.querySelector(".transfer");
       transfer.open = true;
-      transfer.querySelector("#transfer-result").textContent = "ことは帖を読み込みました。";
+      transfer.querySelector("#transfer-result").textContent = japanese?"ことは帖を読み込みました。":"✓ "+L.saved;
       transfer.scrollIntoView({block:"nearest",behavior:"instant"});
       transfer.querySelector("#import-book").focus({preventScroll:true});
     };
@@ -267,13 +279,13 @@ function createNotebook(terms, open) {
         const button = document.createElement("button");
         button.id = (reviewMode ? "review-" : "saved-") + i;
         button.className = "ink";
-        button.textContent = term + " 〉";
+        button.textContent = term + (japanese ? "" : " · "+meaning(term))+" 〉";
         button.onclick = () => open(term);
         row.append(button);
         if (reviewMode) {
           const remove = document.createElement("button");
-          remove.textContent = "覚えた";
-          remove.setAttribute("aria-label",term+"を覚えた");
+          remove.textContent = L.learned;
+          remove.setAttribute("aria-label",term+" · "+L.learned);
           remove.onclick = () => {
             if (!update(data => { data.review = data.review.filter(k => k !== term); })) {
               show(true);
@@ -287,8 +299,8 @@ function createNotebook(terms, open) {
         list.append(row);
       });
     }
-    shelf("#saved-slips",saved,"辞典を開き「ことは帖に保存」を押すと、ここに札が並びます。",false);
-    shelf("#review-slips",review,"検定で間違えた札を、新しい順に8枚まで残します。",true);
+    shelf("#saved-slips",saved,japanese?"辞典を開き「ことは帖に保存」を押すと、ここに札が並びます。":L.dict+" → ＋ "+L.save,false);
+    shelf("#review-slips",review,japanese?"検定で間違えた札を、新しい順に8枚まで残します。":L.quiz+" → "+L.review,true);
     outfits.forEach(([id,name],i) => {
       const b = document.createElement("button");
       b.id = "wear-"+id;
@@ -296,6 +308,10 @@ function createNotebook(terms, open) {
       b.setAttribute("aria-pressed",String(id === pose));
       b.innerHTML = `<img src="assets/characters/kotoha-${id}.webp" alt="">${name}<small>${id === pose ? "着用中" : b.disabled ? "Lv.2から" : "着替える"}</small>`;
       b.onclick = () => { if (!update(data => { data.pose = id; })) show(true); };
+      if(!japanese){
+        b.childNodes[1].textContent=L.outfits+" "+(i+1);
+        b.querySelector("small").textContent=id===pose?"✓":b.disabled?"Lv.2":L.outfits;
+      }
       book.querySelector(".outfits").append(b);
     });
     if (focus) document.getElementById(focus)?.focus({preventScroll:true});

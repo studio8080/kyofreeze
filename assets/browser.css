@@ -395,3 +395,92 @@ body{
 @media(prefers-reduced-motion:reduce){
  #grid .card{transition:none}
 }
+
+/* Language picker, reference notes and common Koko Kikaku signatures. */
+.menu-tools label.globe{padding:0 8px;gap:4px}
+.menu-tools .globe:hover{text-decoration:none}
+#language{appearance:auto;max-width:95px;border:0;padding:0 2px;background:transparent;color:#fff9e7;font:600 13px system-ui;cursor:pointer;height:100%}
+#language option{color:#173e3e;background:#fffaf1}
+.publisher{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-block:20px 36px;padding:24px clamp(16px,3vw,40px);background:#fffbf1;border:1px solid #bc955d;border-radius:23px;box-shadow:0 3px 0 #bc935b;text-align:left}
+.publisher-info{display:flex;align-items:center;gap:clamp(16px,2.6vw,38px);font-size:14px;line-height:1.8}
+.publisher h2{margin:0;font:800 20px/1.6 var(--mincho);color:var(--pine)}
+.publisher p{margin:4px 0}
+.publisher a{color:#863826;text-underline-offset:4px}
+.publisher nav{display:flex;flex-wrap:wrap;gap:0 18px;font-weight:700}
+.publisher nav a{display:flex;align-items:center;min-height:36px}
+a.koko-brand{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:none;gap:7px;min-height:46px;padding:3px 11px 3px 4px;background:white;border:1px solid #dbc598;border-radius:13px;box-shadow:0 2px 0 #704d1712}
+.koko-brand img{display:block;object-fit:contain}
+.koko-brand img:first-child{border-radius:9px}
+.download{flex:none;text-align:center;font-size:14px}
+.download strong{display:block;color:var(--pine)}
+.download a{display:inline-flex;align-items:center;min-height:48px;padding:12px}
+.download img{display:block;width:auto;height:48px}
+.publisher :focus-visible{outline:3px solid #164e4a;outline-offset:3px}
+.street-languages[hidden]{display:none}
+#grid .roman{font-size:13px;color:#72513c;line-height:1.25;overflow-wrap:anywhere}
+#grid[data-layout=rows] .roman{display:none}
+.modal-body .gloss{font-size:19px;line-height:1.55;color:#124d49;margin:14px 0 20px}
+.modal-body details{margin:18px 0}
+.modal-body summary{font-weight:700;cursor:pointer;color:#88412c;padding:12px 0}
+html:not(:lang(ja)) .opening h1{font-family:system-ui,sans-serif;font-size:clamp(32px,3.4vw,56px);line-height:1.14;letter-spacing:-.02em;text-wrap:balance}
+html:not(:lang(ja)) .intro-web{line-height:1.5;max-width:48ch}
+html:not(:lang(ja)) :is(.library h2,.evening h2,.quiz-intro h2,#notebook h2,#notebook h3){font-family:system-ui,sans-serif;letter-spacing:0;overflow-wrap:anywhere}
+html:not(:lang(ja)) :is(#tabs button,.reading-links a,.foot-columns a,.small-filter,#grid .cnt){font-size:14px;overflow-wrap:anywhere}
+#tabs button span,#tabs button small{flex:none}
+#mapPanel,#quizView,#notebook,.card .txt,.evening a,.publisher{overflow-wrap:anywhere}
+#notebook :is(#saved-slips,#review-slips) button{white-space:normal}
+html:not(:lang(ja)) #quizView .quiz-option{line-height:1.4;white-space:normal;min-height:56px;overflow-wrap:anywhere;height:auto}
+html:not(:lang(ja)) #quizView .quiz-main-btn,html:not(:lang(ja)) #quizView .quiz-sub-btn{white-space:normal}
+@media(max-width:1100px){
+ .top-line{flex-wrap:wrap}
+ html:not(:lang(ja)) .primary-nav svg{display:none}
+ .publisher-info{display:block}
+ .publisher h2{margin-top:9px}
+}
+@media(max-width:800px){
+ .menu-tools label.globe{border:1px solid #ffe6b545}
+ html:not(:lang(ja)) .primary-nav svg{display:block}
+ .small-filter select{min-width:0}
+ .publisher{flex-wrap:wrap;gap:12px}
+ .publisher-info nav a{min-height:42px}
+ .download{margin:auto}
+}
+@media(max-width:620px){
+ #language{max-width:82px;font-size:12px}
+ .menu-tools label.globe{padding:0 4px}
+ html:not(:lang(ja)) .primary-nav button{white-space:normal;overflow-wrap:anywhere;font-size:clamp(10px,3vw,14px);min-width:0;line-height:1.25}
+ html:not(:lang(ja)) .opening h1{font-size:clamp(20px,5.55vw,32px);max-width:65%;overflow-wrap:anywhere}
+ html:not(:lang(ja)) .intro-web{font-size:12px;max-width:64%}
+ html:not(:lang(ja)) .foreword .hero-character{height:57%;width:34%}
+ html:not(:lang(ja)) .opening{padding-top:16px}
+ html:not(:lang(ja)) #grid .sechead h2{font-size:15px}
+ html:not(:lang(ja)) #grid .sechead h2::before{flex:none}
+ .publisher-info{font-size:13px}
+ .publisher{padding:19px 17px;margin:12px auto 28px}
+ html:not(:lang(ja)) .small-filter select{width:0}
+ html:not(:lang(ja)) .shelf-controls h2{font-size:16px}
+ html:not(:lang(ja)) .reading-links a{font-size:13px}
+}
+@media(max-width:370px){
+ .masthead .home-logo small{display:none}
+ #language{max-width:72px}
+ .menu-tools .globe svg{display:none}
+ html:not(:lang(ja)) .primary-nav button{font-size:10px}
+}
+@media(max-width:800px){
+ .top-line{display:grid;grid-template-columns:minmax(0,1fr) auto}
+ .primary-nav{grid-column:1/-1}
+ .menu-tools{grid-column:2;grid-row:1}
+}
+@media(min-width:801px) and (max-width:1000px){
+ .menu-tools label.globe{padding:0 4px}
+ #language{max-width:75px}
+ .top-line{width:96%}
+}
+html:not(:lang(ja)) .journal-top small{display:block;line-height:1.55}
+html:not(:lang(ja)) #notebook .outfits button{white-space:normal;overflow-wrap:anywhere}
+.publisher .download a[lang]{background:var(--pine);color:var(--ivory);border-radius:16px;margin-top:8px;font-weight:bold}
+.lexicon-links{padding:0 0 10px}
+.lexicon-links summary{cursor:pointer;padding:10px 0;color:#f9d794;width:fit-content;font-weight:700}
+.lexicon-links nav{display:flex;gap:0 22px;flex-wrap:wrap}
+.lexicon-links nav a{min-height:42px}

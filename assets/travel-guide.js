@@ -172,6 +172,14 @@
     document.querySelector("[data-copy-alt]").alt = locale.guide.mapAlt;
     renderCards(locale, language);
     renderLesson(language);
+    const home="../?lang="+encodeURIComponent(language);
+    document.querySelector(".brand").href=home;
+    const back=document.querySelector("footer a");
+    back.href=home;
+    back.textContent=window.KYO_LABELS[language].title+" ↗";
+    const fullMap=document.querySelector('[data-copy="fullMap"]');
+    fullMap.href=home+"#map";
+    fullMap.textContent=locale.guide.map+" ↗";
     document.dispatchEvent(new CustomEvent("kyofreeze-language-change", { detail: language }));
   }
 
@@ -183,7 +191,9 @@
   }));
   const url = new URL(location.href);
   const preferred = (navigator.languages || []).map(supported).find(Boolean);
-  applyLanguage(supported(url.searchParams.get("lang")) || preferred || "en");
+  let savedLanguage;
+  try { savedLanguage = supported(localStorage.getItem("kyofreeze.web.language")); } catch {}
+  applyLanguage(supported(url.searchParams.get("lang")) || savedLanguage || preferred || "en");
   picker.disabled = false;
 
   picker.addEventListener("change", () => {
@@ -191,6 +201,7 @@
     if (!Object.hasOwn(locales, language)) return;
     const next = new URL(location.href);
     next.searchParams.set("lang", language);
+    try { localStorage.setItem("kyofreeze.web.language",language); } catch {}
     history.replaceState(null, "", next);
     applyLanguage(language);
   });
