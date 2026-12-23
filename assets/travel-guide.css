@@ -10,7 +10,7 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 system-ui, "Hiragino Kaku Gothic ProN", Meiryo, sans-serif; }
+body { margin: 0; background: #e5f0e6 url(hero/shippou.svg); color: var(--ink); font: 1rem/1.6 system-ui, "Hiragino Kaku Gothic ProN", Meiryo, sans-serif; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--green); text-underline-offset: 3px; }
 a:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid #315c75; outline-offset: 3px; }
@@ -20,10 +20,12 @@ h2 { line-height: 1.25; }
 .guide-wrap { width: min(1080px, 100% - clamp(28px, 7vw, 88px)); margin-inline: auto; }
 .skip-link { position: absolute; inset: 6px auto auto 8px; z-index: 1; padding: 8px 12px; background: var(--card); transform: translateY(-120%); }
 .skip-link:focus { transform: none; }
-.guide-header { background: var(--card); border-bottom: 1px solid var(--line); }
+.guide-header, footer.guide-wrap { background: #0b4144 url(hero/seigaiha.svg); color: #fff8e6; border-bottom: 3px solid #ce9848; }
+.guide-header a, footer.guide-wrap a { color: inherit; }
+.guide-header :focus-visible, footer.guide-wrap :focus-visible { outline-color: #ffdd99; }
 .header-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; padding-block: 8px; flex-wrap: wrap; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-size: 1.125rem; font-weight: 800; text-decoration: none; }
-.brand img { border-radius: 12px; }
+.brand img { border-radius: 50%; box-shadow: 0 0 0 2px #f6cf85; }
 .language-control { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
 .language-control label { font-weight: 650; }
 .language-control select { max-width: 100%; min-height: 44px; padding: 4px 8px; color: var(--ink); background: #fffdf7; border: 1px solid #937354; border-radius: 6px; }
@@ -53,7 +55,15 @@ h2 { line-height: 1.25; }
 .guide-section .street-choice { overflow-wrap: anywhere; }
 .guide-section .street-start { max-width: 100%; padding: 0 3px; text-align: center; overflow-wrap: anywhere; }
 .guide-section .street-roads { margin-bottom: 0; }
-footer.guide-wrap { padding-bottom: 24px; }
+footer.guide-wrap { width:100%; padding:24px max(calc(50% - 540px),clamp(14px,3.5vw,44px)); border-top:3px solid #ce9848; border-bottom:0; }
+footer.guide-wrap a::before { content:"←"; margin-right:10px; color:#f6cf85; }
+.guide-hero, .guide-map figure, .place, .phrase, .lesson-question {
+  border-color:#ba925e; border-radius:17px; box-shadow:0 3px 0 #bc8a53,0 8px 16px #103e3310;
+}
+.guide-nav a, .language-control select { border-radius:22px; }
+.guide-nav a { color:#fff8e6; background:#164e4a; border:0; padding-inline:16px; }
+.guide-hero h1, .guide-section h2 { color:#104947; }
+.phrase h3, .place h3 { color:#913323; }
 
 @media (max-width: 650px) {
   .guide-hero, .guide-map { grid-template-columns: 1fr; }

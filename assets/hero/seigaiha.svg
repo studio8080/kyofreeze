@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="30" viewBox="0 0 60 30">
+ <defs>
+  <g id="fan" fill="none" stroke="#ffedbd" stroke-width="1">
+   <path d="M-30 15a30 30 0 0 1 60 0M-24 15a24 24 0 0 1 48 0M-18 15a18 18 0 0 1 36 0M-12 15a12 12 0 0 1 24 0M-6 15a6 6 0 0 1 12 0"/>
+  </g>
+  <clipPath id="arch"><path d="M-30 0h60v15A30 30 0 0 0 0 45 30 30 0 0 0-30 15Z"/></clipPath>
+  <g id="layer" clip-path="url(#arch)"><use href="#fan" y="15"/></g>
+ </defs>
+ <g opacity=".11"><use href="#layer" y="-15"/><use href="#layer" x="60" y="-15"/><use href="#layer" x="30"/><use href="#layer" y="15"/><use href="#layer" x="60" y="15"/></g>
+</svg>
