@@ -103,7 +103,7 @@ function createNotebook(terms, open) {
       </div>
       <div class="journal-shelves">
         <section><h3>保存札 <small>${saved.length} / 12</small></h3><div id="saved-slips"></div></section>
-        <section><h3>復習札 <small>${review.length} / 8</small></h3><div id="review-slips"></div></section>
+        <section><h3 id="review-title" tabindex="-1">復習札 <small>${review.length} / 8</small></h3><div id="review-slips"></div></section>
       </div>
       <section class="wardrobe">
         <h3>ことはの着せ替え</h3>
@@ -187,7 +187,12 @@ function createNotebook(terms, open) {
           remove.textContent = "覚えた";
           remove.setAttribute("aria-label",term+"を覚えた");
           remove.onclick = () => {
-            if (!update(data => { data.review = data.review.filter(k => k !== term); })) show(true);
+            if (!update(data => { data.review = data.review.filter(k => k !== term); })) {
+              show(true);
+              const nextIndex = Math.min(i, state.review.length - 1);
+              const nextFocus = nextIndex >= 0 ? book.querySelector("#review-" + nextIndex) : book.querySelector("#review-title");
+              nextFocus?.focus();
+            }
           };
           row.append(remove);
         }
