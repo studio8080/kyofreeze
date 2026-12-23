@@ -84,7 +84,8 @@
   const toggle = quiz.querySelector('[data-street-action="toggle"]');
   const languageGroup = quiz.querySelector(".street-languages");
   const languageButtons = quiz.querySelectorAll("[data-street-language]");
-  const travelLocales = quiz.hasAttribute("data-travel-quiz") ? window.KYOFREEZE_TRAVEL_COPY : null;
+  const dictionary = quiz.hasAttribute("data-dictionary-quiz");
+  const travelLocales = quiz.hasAttribute("data-travel-quiz") || dictionary ? window.KYOFREEZE_TRAVEL_COPY : null;
   let language = travelLocales ? document.documentElement.lang : "ja";
   let expanded = false;
   let step = 0;
@@ -139,7 +140,8 @@
     const locale = travelLocales?.[language];
     const labels = locale ? { ...(locale.quiz?.labels ?? copy[language]), map: locale.guide.map } : copy[language];
     quiz.lang = language;
-    languageGroup?.setAttribute("aria-label", labels.languages);
+    languageGroup?.setAttribute("aria-label", labels.languages || locale?.guide.language);
+    if (dictionary && languageGroup) languageGroup.hidden = !["ja","en"].includes(language);
     languageButtons.forEach(item => item.setAttribute("aria-pressed", String(item.dataset.streetLanguage === language)));
     quiz.querySelectorAll("[data-street-copy]").forEach(item => {
       item.textContent = labels[item.dataset.streetCopy];
@@ -180,7 +182,7 @@
 
     const action = event.target.closest("[data-street-action]")?.dataset.streetAction;
     if (action === "map") {
-      if (travelLocales) {
+      if (travelLocales && !dictionary) {
         const heading = document.getElementById("map-title");
         heading.tabIndex = -1;
         heading.focus();
@@ -211,6 +213,10 @@
   }
 
   quiz.hidden = false;
+  if (dictionary && location.hash==="#map-en") {
+    language="en";
+    expanded=true;
+  }
   if (travelLocales) {
     document.addEventListener("kyofreeze-language-change", event => {
       if (!Object.hasOwn(travelLocales, event.detail)) return;

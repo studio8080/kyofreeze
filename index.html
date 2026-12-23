@@ -9,7 +9,14 @@
 <meta name="msvalidate.01" content="06BDB42E9628D6EB5AF2A160EDE29C47" />
 <title>京ふれーず｜京都の方言・京ことば辞典と住所クイズ</title>
 <meta name="description" content="「おいでやす」「よう言わんわ」など、142の京ことばを直訳と会話での意味から引ける京ことば辞典。洛中の地図や住所の読み方クイズ、旅行者向けの多言語ガイドも楽しめます。">
-<meta name="theme-color" content="#FAF6EE">
+<meta name="theme-color" content="#0b4144">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+  {"@type":"Organization","@id":"https://kokokikaku.com/#organization","name":"ここ企画","url":"https://kokokikaku.com/"},
+  {"@type":"WebSite","@id":"https://kyofreeze.kokokikaku.com/#website","url":"https://kyofreeze.kokokikaku.com/","name":"京ふれーず","alternateName":"Kyoto Phrasebook","publisher":{"@id":"https://kokokikaku.com/#organization"}},
+  {"@type":"WebApplication","name":"京ふれーず","url":"https://kyofreeze.kokokikaku.com/","isPartOf":{"@id":"https://kyofreeze.kokokikaku.com/#website"},"operatingSystem":"Web","applicationCategory":"EducationalApplication","description":"京都の方言と暮らしのことば142語を絵札・例文・洛中地図と検定で学ぶ多言語辞典。","inLanguage":["ja","en","ko","zh-Hans","zh-Hant","es","fr","de","it","pt-BR","th","id","vi","nl","pl"],"isAccessibleForFree":true,"publisher":{"@id":"https://kokokikaku.com/#organization"}}
+]}
+</script>
 <meta property="og:title" content="京ふれーず ～洛中リアル・京ことば辞典～">
 <meta property="og:description" content="ぶぶ漬けでもどうどす？から街のローカルあるあるまで。京ことばを直訳と意訳で読み解く辞書アプリ。">
 <meta property="og:type" content="website">
@@ -1196,7 +1203,7 @@ html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
 .travel-link:focus-visible { outline:3px solid #315c75; outline-offset:3px; }
 </style>
 <link rel="stylesheet" href="assets/notebook.css?v=20261223-web1">
-<link rel="stylesheet" href="assets/browser.css?v=20261223-noren">
+<link rel="stylesheet" href="assets/browser.css?v=20261223-world">
 </head>
 <body>
 <a href="#dict" class="jump-main" id="jumpMain">本文へ移動</a>
@@ -1210,13 +1217,14 @@ html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
       <button type="button" data-view="notebook"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18M2 7h4m-4 5h4m-4 5h4m6-14v8l2-2 2 2V3"/></svg>ことは帖</button>
     </nav>
     <div class="menu-tools">
-      <a href="guide/" lang="en" class="globe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>Travel Guide</a>
+      <label class="globe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="language" aria-label="言語 / Language"><option value="ja">日本語</option></select></label>
       <button id="shareSite" type="button" aria-label="この辞典を共有" title="共有"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10H4v11h16V10h-2M12 15V3m-5 5 5-5 5 5"/></svg></button>
       <button id="openSettings" type="button" aria-label="設定" title="設定" aria-haspopup="dialog" aria-controls="siteSettings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button>
     </div>
   </div>
 </header>
 <main id="mainContent" tabindex="-1">
+  <noscript><p class="site-width"><a href="lexicon/ja/">日本語 · 京ことば142語</a> ／ <a href="lexicon/en/">Kyoto dialect dictionary · 15 languages</a></p></noscript>
   <dialog class="site-settings" id="siteSettings" aria-labelledby="settingsTitle">
     <div class="site-settings-head">
       <h2 id="settingsTitle">設定</h2>
@@ -1252,7 +1260,7 @@ html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
         <h2>分類から探す</h2>
         <div id="tabs" role="group" aria-label="分類"></div>
         <label class="small-filter">分類<select id="categoryPicker" aria-label="分類を選ぶ"></select></label>
-        <nav aria-label="京ことばの読み物" class="reading-links"><a href="words/">例文で読む京ことば</a><a href="words/directions/">京都の住所の読み方</a></nav>
+        <nav aria-label="京ことばの読み物" class="reading-links"><a href="words/">例文で読む京ことば</a><a href="guide/" lang="en">Travel Guide</a><a href="lexicon/ja/">全142語の索引</a></nav>
       </aside>
       <section class="shelves" aria-label="ことばの一覧">
         <div class="shelf-controls">
@@ -1275,7 +1283,7 @@ html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
       <p class="map-walk-intro" id="mapWalkIntro"></p>
       <span class="map-note">位置は目安です。現地では標識や地図をご確認ください。</span>
     </div>
-    <section class="street-directions" id="street-directions" aria-labelledby="street-title" hidden>
+    <section class="street-directions" id="street-directions" data-dictionary-quiz aria-labelledby="street-title" hidden>
       <div class="street-head">
         <div>
           <h3 id="street-title" data-street-copy="title">ことはと住所を読む</h3>
@@ -1327,6 +1335,20 @@ html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
   <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
 </div>
 
+<section class="publisher site-width" aria-labelledby="publisher-heading">
+  <div class="publisher-info">
+    <a class="koko-brand" href="https://kokokikaku.com/"><img src="assets/brand/koko-mascot.webp" alt="" width="40" height="40"><img src="assets/brand/koko-wordmark.webp" alt="ここ企画" width="81" height="33"></a>
+    <div>
+      <h2 id="publisher-heading">運営者情報</h2>
+      <p>京ふれーずは、京都を拠点にWebサービスやアプリをつくる<a href="https://kokokikaku.com/">ここ企画</a>が運営しています。</p>
+      <nav><a href="https://kokokikaku.com/games-apps">ほかのゲーム・アプリ ↗</a><a href="support.html#contact">お問い合わせ</a></nav>
+    </div>
+  </div>
+  <div class="download">
+    <strong>京ふれーず Android版</strong>
+    <a href="https://play.google.com/store/apps/details?id=com.kokokikaku.kyofreeze&amp;hl=ja&amp;gl=JP"><img src="assets/store-badges/google-play-ja.png" alt="京ふれーずをGoogle Playで手に入れよう" width="270" height="80"></a>
+  </div>
+</section>
 <footer class="evening">
   <div class="site-width">
     <div class="foot-columns">
@@ -1344,6 +1366,7 @@ html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
       </nav>
       <nav aria-label="京都を歩く">
         <h2>京都を歩く</h2>
+        <a href="lexicon/ja/">全142語の索引</a>
         <a href="words/">例文で読む京ことば</a>
         <a href="words/directions/">京都の住所の読み方</a>
         <a href="guide/" lang="en">Travel Guide</a>
@@ -1355,18 +1378,42 @@ html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
         <a href="support.html#support-en" lang="en">English support</a>
         <a href="privacy.html">プライバシーポリシー</a>
         <a href="terms.html">利用規約</a>
-        <a class="play-link" href="https://play.google.com/store/apps/details?id=com.kokokikaku.kyofreeze&amp;hl=ja&amp;gl=JP">Android版を見る ↗</a>
+        <a href="https://kokokikaku.com/">ここ企画 ↗</a>
       </nav>
     </div>
+    <details class="lexicon-links">
+      <summary>15言語の京ことば索引 · Languages</summary>
+      <nav aria-label="Languages">
+        <a lang="ja" hreflang="ja" href="lexicon/ja/">日本語</a>
+        <a lang="en" hreflang="en" href="lexicon/en/">English</a>
+        <a lang="zh-Hans" hreflang="zh-Hans" href="lexicon/zh-Hans/">简体中文</a>
+        <a lang="zh-Hant" hreflang="zh-Hant" href="lexicon/zh-Hant/">繁體中文</a>
+        <a lang="ko" hreflang="ko" href="lexicon/ko/">한국어</a>
+        <a lang="es" hreflang="es" href="lexicon/es/">Español</a>
+        <a lang="fr" hreflang="fr" href="lexicon/fr/">Français</a>
+        <a lang="de" hreflang="de" href="lexicon/de/">Deutsch</a>
+        <a lang="it" hreflang="it" href="lexicon/it/">Italiano</a>
+        <a lang="pt-BR" hreflang="pt-BR" href="lexicon/pt-BR/">Português (Brasil)</a>
+        <a lang="th" hreflang="th" href="lexicon/th/">ไทย</a>
+        <a lang="id" hreflang="id" href="lexicon/id/">Bahasa Indonesia</a>
+        <a lang="vi" hreflang="vi" href="lexicon/vi/">Tiếng Việt</a>
+        <a lang="nl" hreflang="nl" href="lexicon/nl/">Nederlands</a>
+        <a lang="pl" hreflang="pl" href="lexicon/pl/">Polski</a>
+      </nav>
+    </details>
     <div class="colophon">
       <p>「意訳」では京ことばの含みをユーモアを交えて紹介しています。意味合いは話す人や場面によって変わります。</p>
-      <a href="https://kokokikaku.com/">© 2026 ここ企画</a>
+      <a href="https://kokokikaku.com/">© 2026 ここ企画 ／ 京ふれーず</a>
     </div>
   </div>
 </footer>
 
 <script src="assets/data/terms-data.js?v=20261214"></script>
-<script src="assets/notebook.js?v=20261223-web1"></script>
+<script src="assets/travel-copy.js"></script>
+<script src="assets/data/languages.js"></script>
+<script src="assets/data/meanings.js"></script>
+<script src="assets/browser-language.js"></script>
+<script src="assets/notebook.js?v=20261223-world"></script>
 <script>
 const CATS = {
   greet:{label:"あいさつ・語尾", seal:"礼", css:"pop-aqua"},
@@ -1437,6 +1484,9 @@ document.querySelectorAll('.evening a[href^="#"]').forEach(link=>{
     if (activeView !== view) setView(view);
     else window.scrollTo({top:0,behavior:"instant"});
     main.focus({preventScroll:true});
+    requestAnimationFrame(()=>{
+      if(document.activeElement===main && window.scrollY<8) window.scrollTo({top:0,behavior:"instant"});
+    });
   });
 });
 const siteSettings = document.getElementById("siteSettings");
@@ -1471,13 +1521,16 @@ const qInput = document.getElementById("q");
 const picker = document.getElementById("categoryPicker");
 const resultTitle = document.getElementById("resultTitle");
 const resetSearch = document.getElementById("resetSearch");
-const categories = [["all", "すべて", "全"], ...Object.entries(CATS).map(([id,c])=>[id,c.label,c.seal])];
 const highlights = ["ねき","きばる","炊いたん","ろおじ"];
 function priority(term){
   const position=highlights.indexOf(term.k);
   return position<0 ? highlights.length : position;
 }
-for(const [id,label,seal] of categories){
+function renderFilters(){
+ tabsEl.replaceChildren();
+ picker.replaceChildren();
+ for(const [id,seal] of [["all","全"], ...Object.entries(CATS).map(([key,c])=>[key,c.seal])]){
+  const label = L[id];
   const count = id==="all" ? D.length : D.filter(d=>d.c===id).length;
   const button=document.createElement("button");
   button.type="button";
@@ -1485,13 +1538,14 @@ for(const [id,label,seal] of categories){
   button.innerHTML=`<span aria-hidden="true">${seal}</span>${label}<small>${count}</small>`;
   tabsEl.append(button);
   picker.add(new Option(label+"（"+count+"）",id));
+ }
 }
 function syncFilters(count){
   for(const btn of tabsEl.children) btn.setAttribute("aria-pressed",String(btn.dataset.tab===activeTab));
   picker.value=activeTab;
   resetSearch.hidden=!query && activeTab==="all";
-  resultTitle.textContent = resetSearch.hidden ? "絵札をめくる" :
-    (query ? "検索結果" : CATS[activeTab].label)+"　"+count+"語";
+  resultTitle.textContent = japanese ? (resetSearch.hidden ? "絵札をめくる" :
+    (query ? "検索結果" : L[activeTab])+"　"+count+"語") : L[activeTab]+" · "+count;
 }
 function chooseCategory(id){
   activeTab=id;
@@ -1548,7 +1602,7 @@ function matches(d){
   if(activeTab!=="all" && d.c!==activeTab) return false;
   if(query){
     const q=normalizeSearch(query);
-    const hay=normalizeSearch([d.k,d.y,d.choku,d.honne,d.why,d.scene].join(" "));
+    const hay=normalizeSearch([d.k,d.y,d.choku,d.honne,d.why,d.scene,meaning(d.k)].join(" "));
     if(!hay.includes(q)) return false;
   }
   return true;
@@ -1783,20 +1837,21 @@ function monHTML(d, preview=false){
 }
 function cardHTML(d){
   const lead = "直訳";
-  const body = d.choku;
+  const body = japanese ? d.choku : meaning(d.k);
   const cat=CATS[d.c];
   return `<article class="card" style="--cc:var(--${cat.css})" data-cat="${d.c}" data-k="${encodeURIComponent(d.k)}">
-    <button class="inner" type="button" aria-label="${d.k}の詳細を開く">
+    <button class="inner" type="button" aria-label="${japanese ? d.k+'の詳細を開く' : d.k+' · '+body}">
       <span class="seal"><span>${cat.seal}</span></span>
       <span class="rank">${HANNARI[d.h].replace("レベル","")}</span>
       ${monHTML(d,true)}
-      <span class="term">${termLines(d.k)}</span>
+      <span class="term" lang="ja">${termLines(d.k)}</span>
+      ${japanese ? '' : '<span class="roman" lang="ja-Latn">'+d.y+'</span>'}
       <span class="yomi">${d.y}</span>
       <span class="rule"></span>
       <span class="line"><span class="lead">${lead}</span><span class="txt">${body}</span></span>
       <span class="beans"><span class="lb">はんなり</span>${beansHTML(d.h)}</span>
     </button>
-    <button type="button" class="card-share" data-share="${encodeURIComponent(d.k)}" aria-label="${d.k}をSNSで共有" title="共有"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10H4v11h16V10h-2M12 15V3m-5 5 5-5 5 5"/></svg></button>
+    <button type="button" class="card-share" data-share="${encodeURIComponent(d.k)}" aria-label="${L.share} · ${d.k}" title="${L.share}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10H4v11h16V10h-2M12 15V3m-5 5 5-5 5 5"/></svg></button>
   </article>`;
 }
 function render(){
@@ -1804,6 +1859,7 @@ function render(){
   syncFilters(list.length);
   if(activeTab==="all" && !query) list.sort((a,b)=>priority(a)-priority(b));
   if(!list.length){
+    if(!japanese){gridEl.innerHTML='<div class="empty">'+L.empty+'</div>';return;}
     gridEl.innerHTML=`<div class="empty"><span class="big"></span>そのお言葉は、まだ辞典におへんなあ。<br>別の京ことばで探してみておくれやす。<br><a href="words/">例文から京ことばを探す</a></div>`;
     return;
   }
@@ -1814,11 +1870,11 @@ function render(){
       const items=list.filter(d=>d.c===c);
       if(!items.length) continue;
       const closed=collapsedCats.has(c) && items.length>4;
-      const countLabel=closed ? `全${items.length}語を見る` : "折りたたむ";
+      const countLabel=japanese ? (closed ? `全${items.length}語を見る` : "折りたたむ") : (closed ? L.all+' '+items.length : L.cancel);
       const expandable=items.length>4;
       html+=`<section class="cat-section${expandable?" expandable":""}${closed?" collapsed":""}" data-cat-section="${c}" style="--cc:var(--${CATS[c].css})">
         <button class="sechead" type="button" ${expandable?`data-collapse="${c}" aria-expanded="${!closed}"`:"aria-expanded=\"true\""}>
-          <h2 data-seal="${CATS[c].seal}">${CATS[c].label}</h2><span class="cnt">${countLabel}</span>
+          <h2 data-seal="${CATS[c].seal}">${L[c]}</h2><span class="cnt">${countLabel}</span>
         </button>
         <div class="cards-wrap">${items.map(cardHTML).join("")}</div>
       </section>`;
@@ -1889,7 +1945,8 @@ function openModal(k,returnTarget){
   mback.classList.add("open");
   notebook.bind(modal,k);
   modal.setAttribute("aria-label",d.k);
-  document.querySelectorAll("main,header,footer").forEach(el=>el.inert=true);
+  if(!japanese) translateDetail(modal,d);
+  document.querySelectorAll("main,header,footer,.publisher").forEach(el=>el.inert=true);
   modal.querySelector(".close").focus({preventScroll:true});
   modal.scrollTop=0;
   modal.querySelector(".modal-body").scrollTop=0;
@@ -1900,7 +1957,7 @@ function closeModal(){
   if(!mback.classList.contains("open")) return;
   mback.classList.remove("open");
   document.body.style.overflow="";
-  document.querySelectorAll("main,header,footer").forEach(el=>el.inert=false);
+  document.querySelectorAll("main,header,footer,.publisher").forEach(el=>el.inert=false);
   opener?.focus({preventScroll:true});
   if(scrollToOpener) opener?.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"});
   if(activeView==="notebook") {const oldId=opener?.id;notebook.show(true);if(oldId)document.getElementById(oldId)?.focus({preventScroll:true});}
@@ -1910,7 +1967,7 @@ function shareText(d){
 }
 async function shareEntry(k){
   const d=D.find(x=>x.k===k); if(!d) return;
-  const data={title:`京ふれーず: ${d.k}`,text:shareText(d),url:new URL(`./?term=${encodeURIComponent(d.k)}#dict`,location.href).href};
+  const data={title:`京ふれーず: ${d.k}`,text:japanese ? shareText(d) : d.k+' · '+meaning(d.k),url:new URL(`./?term=${encodeURIComponent(d.k)}&lang=${language}#dict`,location.href).href};
   if(navigator.share){
     try{await navigator.share(data);return;}catch(e){if(e.name==="AbortError") return;}
   }
@@ -1918,7 +1975,7 @@ async function shareEntry(k){
   window.open(url,"_blank","noopener,noreferrer");
 }
 async function shareSite(){
-  const data={title:"京ふれーず ～洛中リアル・京ことば辞典～",text:"京都の方言・京ことばを、直訳と意訳で読み解く辞典。",url:location.href};
+  const data={title:L.title+" | 京ふれーず",text:japanese?"京都の方言・京ことばを、直訳と意訳で読み解く辞典。":travel[language].guide.intro,url:location.href};
   if(navigator.share){
     try{await navigator.share(data);return;}catch(e){if(e.name==="AbortError") return;}
   }
@@ -1937,12 +1994,16 @@ function makeQuizQuestion(d,index){
   const type = index % 2 === 0 ? "honne" : "choku";
   const field = type === "honne" ? "honne" : "choku";
   const prompt = type === "honne" ? "この京ことばの意訳はどれ？" : "この京ことばの直訳はどれ？";
-  const answer = cleanText(d[field]);
-  const options = shuffle([answer].concat(
-    shuffle(D.filter(x=>x.k!==d.k && x[field] && cleanText(x[field])!==answer))
-      .slice(0,3).map(x=>cleanText(x[field]))
-  ));
-  return {term:d.k,yomi:d.y,cat:CATS[d.c].label,field,prompt,answer,options,why:cleanText(d.why),scene:cleanText(d.scene)};
+  // Keep option identities stable while switching languages mid-question.
+  const choices = [d];
+  const translations = window.KYO_MEANINGS.terms;
+  for(const other of shuffle(D)){
+    if(choices.some(t => t.c===other.c || cleanText(t[field])===cleanText(other[field]) ||
+      translations[t.k].some((value,i)=>value===translations[other.k][i]))) continue;
+    choices.push(other);
+    if(choices.length===4) break;
+  }
+  return {term:d.k,yomi:d.y,category:d.c,field,prompt,answer:d.k,options:shuffle(choices),why:cleanText(d.why)};
 }
 function startQuiz(){
   const pool = shuffle(D.filter(d=>d.choku && d.honne && d.why)).slice(0,10);
@@ -1959,13 +2020,13 @@ function renderQuiz(){
     quizCardEl.innerHTML=`
       <div class="quiz-result" tabindex="-1">
         <div class="big">${score}/${total}</div>
-        <h3>Lv.${level}　${title}</h3>
-        <p>${message}</p>
+        <h3>Lv.${level}　${japanese ? title : L.results}</h3>
+        <p>${japanese ? message : (score>=6 ? "✓ " : "")+L.hint}</p>
       </div>
       <div class="quiz-actions">
-        <button class="quiz-main-btn" type="button" data-quiz-restart>もう一回受ける</button>
-        <button class="quiz-sub-btn" type="button" data-quiz-share>結果を共有</button>
-        <button class="quiz-sub-btn" type="button" data-quiz-dict>ことは帖で復習</button>
+        <button class="quiz-main-btn" type="button" data-quiz-restart>${L.retry}</button>
+        <button class="quiz-sub-btn" type="button" data-quiz-share>${japanese?"結果を共有":L.share}</button>
+        <button class="quiz-sub-btn" type="button" data-quiz-dict>${japanese?"ことは帖で復習":L.book+" · "+L.review}</button>
       </div>`;
     return;
   }
@@ -1973,25 +2034,26 @@ function renderQuiz(){
   const progress=Math.round((quizState.index/total)*100);
   quizCardEl.innerHTML=`
     <div class="quiz-top">
-      <span class="quiz-step">第${quizState.index+1}問 / 全${total}問</span>
-      <span class="quiz-score">正解 ${quizState.score}</span>
+      <span class="quiz-step">${quizState.index+1} / ${total}</span>
+      <span class="quiz-score">${L.score} ${quizState.score}</span>
     </div>
     <div class="quiz-progress" aria-hidden="true"><span style="width:${progress}%"></span></div>
     <div class="quiz-question">
-      <span class="mode">${q.cat}</span>
-      <h3 tabindex="-1">${q.term}</h3>
-      <p>${q.prompt}</p>
+      <span class="mode">${L[q.category]}</span>
+      <h3 tabindex="-1" lang="ja">${q.term}</h3>
+      <p>${japanese ? q.prompt : q.yomi+" · "+L.ask}</p>
     </div>
     <div class="quiz-options">
-      ${q.options.map(opt=>{
+      ${q.options.map(item=>{
+        const opt=item.k;
         const cls = !quizState.answered ? "" : opt===q.answer ? " correct" : opt===quizState.selected ? " wrong" : "";
-        return `<button class="quiz-option${cls}" type="button" data-quiz-answer="${encodeURIComponent(opt)}" ${quizState.answered?"disabled":""}>${opt}</button>`;
+        return `<button class="quiz-option${cls}" type="button" data-quiz-answer="${encodeURIComponent(opt)}" ${quizState.answered?"disabled":""}>${japanese ? cleanText(item[q.field]) : meaning(opt)}</button>`;
       }).join("")}
     </div>
-    <div class="quiz-feedback" tabindex="-1">${quizState.answered ? `<b>${quizState.selected===q.answer?"正解":"惜しい"}</b><br>${q.why}` : "答えを選ぶと、ことはがニュアンスをひとこと解説します。"}</div>
+    <div class="quiz-feedback" tabindex="-1">${quizState.answered ? `<b>${quizState.selected===q.answer?(japanese?"正解":"✓"):(japanese?"惜しい":"✕")}</b> ${japanese?q.why:q.term+" · "+meaning(q.term)}` : japanese?"答えを選ぶと、ことはがニュアンスをひとこと解説します。":""}</div>
     <div class="quiz-actions">
-      <button class="quiz-main-btn" type="button" data-quiz-next ${quizState.answered?"":"disabled"}>${quizState.index+1===total?"結果を見る":"次の問題へ"}</button>
-      <button class="quiz-sub-btn" type="button" data-quiz-open="${encodeURIComponent(q.term)}">辞典で見る</button>
+      <button class="quiz-main-btn" type="button" data-quiz-next ${quizState.answered?"":"disabled"}>${quizState.index+1===total?L.results:L.next}</button>
+      <button class="quiz-sub-btn" type="button" data-quiz-open="${encodeURIComponent(q.term)}">${japanese?"辞典で見る":L.dict}</button>
     </div>`;
 }
 function answerQuiz(answer){
@@ -2007,7 +2069,7 @@ function answerQuiz(answer){
 async function shareQuizResult(){
   if(!quizState) return;
   const total=quizState.questions.length;
-  const data={title:"京ふれーず はんなり検定",text:`はんなり検定 ${quizState.score}/${total}問正解どした。\n#京ふれーず`,url:location.href};
+  const data={title:"京ふれーず "+L.quiz,text:japanese?`はんなり検定 ${quizState.score}/${total}問正解どした。\n#京ふれーず`:L.quiz+" · "+quizState.score+"/"+total+" #京ふれーず",url:location.href};
   if(navigator.share){
     try{await navigator.share(data);return;}catch(e){if(e.name==="AbortError") return;}
   }
@@ -2060,11 +2122,12 @@ function positionMapPins(){
     pin.style.setProperty("--y",`${y}px`);
   }
 }
+function walkName(id){return japanese ? MAP_WALKS[id].name : L[id];}
 function renderMap(){
   if(!mapCanvasEl || !mapPanelEl || mapCanvasEl.dataset.ready) return;
   mapCanvasEl.dataset.ready="1";
   mapWalkControls.innerHTML=Object.entries(MAP_WALKS).map(([id,walk])=>
-    `<button type="button" data-walk="${id}" aria-pressed="false">${walk.name}</button>`).join("");
+    `<button type="button" data-walk="${id}" aria-pressed="false">${walkName(id)}</button>`).join("");
   showMapWalk(activeWalk);
   new ResizeObserver(positionMapPins).observe(mapCanvasEl);
 }
@@ -2074,7 +2137,7 @@ function showMapWalk(id){
   activeWalk=id;
   if(!walk.terms.includes(activeMapTerm)) activeMapTerm=walk.terms[0];
   for(const item of mapWalkControls.querySelectorAll("[data-walk]")) item.setAttribute("aria-pressed",item.dataset.walk===id);
-  mapWalkIntro.textContent=walk.intro;
+  mapWalkIntro.textContent=japanese?walk.intro:walkName(id)+" · "+walk.terms.length;
   mapCanvasEl.querySelectorAll(".map-pin").forEach(pin=>pin.remove());
   mapCanvasEl.insertAdjacentHTML("beforeend",walk.terms.map((k,i)=>
     `<button class="map-pin" type="button" data-map="${encodeURIComponent(k)}" aria-label="地図 ${i+1}、${k}">${i+1}</button>`).join(""));
@@ -2106,7 +2169,12 @@ function showMapSpot(k){
       <div><dt>意訳</dt><dd>${d.honne}</dd></div>
       <div><dt>場面</dt><dd>${d.scene}</dd></div>
     </dl>
-    <button class="map-open" type="button" data-map-open="${encodeURIComponent(d.k)}">詳しく見る</button>`;
+    <button class="map-open" type="button" data-map-open="${encodeURIComponent(d.k)}">${japanese?"詳しく見る":L.dict}</button>`;
+  if(!japanese){
+    const notes=mapPanelEl.querySelector("dl");
+    notes.innerHTML='<dt>'+L.meaning+'</dt><dd>'+meaning(d.k)+'</dd><dt lang="ja">日本語</dt><dd lang="ja">'+d.scene+'</dd>';
+    mapPanelEl.querySelector("h3").lang="ja";
+  }
 }
 mapCanvasEl.addEventListener("click",e=>{
   const p=e.target.closest("[data-map]"); if(!p) return;
@@ -2171,7 +2239,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
 
 const notebook=createNotebook(D,openModal);
 /* init */
-render();
+setupLanguages();
 setView(viewFromHash(),false);
 const selectedTerm = new URLSearchParams(location.search).get("term");
 if (D.some(t => t.k === selectedTerm)) {
@@ -2193,6 +2261,6 @@ if (D.some(t => t.k === selectedTerm)) {
   history.replaceState(history.state, "", current);
 }
 </script>
-<script src="assets/street-directions.js?v=20261205" defer></script>
+<script src="assets/street-directions.js?v=20261223-world" defer></script>
 </body>
 </html>

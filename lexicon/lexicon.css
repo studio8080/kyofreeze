@@ -1,0 +1,23 @@
+*{box-sizing:border-box}
+body{margin:0;background:#deeee4 url(../assets/hero/shippou.svg);color:#273734;font:16px/1.65 system-ui,sans-serif;overflow-wrap:anywhere}
+a{color:#803522;text-underline-offset:4px}
+a:focus-visible{outline:3px solid #ce8820;outline-offset:3px}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px max(4%,(100vw - 1060px)/2);background:#0b4144 url(../assets/hero/seigaiha.svg);border-block:3px solid #ce9848}
+header a,footer a{color:#fff5e1;display:flex;gap:10px;align-items:center;font-weight:bold}
+header a:first-child{font:700 20px serif;text-decoration:none;flex:none}
+header img{border-radius:50%;box-shadow:0 0 0 2px #f6cf85}
+main{max-width:1060px;width:94%;margin:24px auto 32px}
+.lead,section{background:#fffcf3;border:1px solid #bd9b64;border-radius:22px;padding:clamp(16px,3.5vw,36px);box-shadow:0 3px #bc9255;margin:25px 0;scroll-margin-top:20px}
+.lead{background:#fff2d5 url(../assets/materials/kozo-washi.jpg);background-size:384px;display:flow-root}
+.lead img{float:right;max-width:26%;object-fit:contain;height:auto}
+h1,h2{color:#164e4a;line-height:1.3;margin:0 0 12px;text-wrap:balance}
+h1{font-size:clamp(24px,4vw,42px)}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a,.lead a{background:#164e4a;color:#fff9ea;display:inline-block;padding:9px 16px;border-radius:26px;text-decoration:none;font-size:14px}
+nav a:hover,.lead a:hover,nav [aria-current]{background:#983e29}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin:0}
+dl div{border-top:1px dotted #b99a67;padding-top:10px}
+dt a{font:700 19px/1.6 serif}
+small{color:#664d38;margin-left:4px}
+dd{margin:4px 0 0}
+@media(max-width:670px){dl{grid-template-columns:1fr}header a,footer a{font-size:13px}header a:first-child{font-size:16px}}
