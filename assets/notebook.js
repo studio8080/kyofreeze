@@ -101,6 +101,12 @@ function createNotebook(terms, open) {
         </div>
         <img src="assets/characters/kotoha-notebook-writing.webp" alt="">
       </div>
+      ${location.origin === "https://studio8080.github.io" ? `
+        <aside class="move-book">
+          <strong>お引っ越しの前に</strong>
+          <p>京ふれーずは新しいアドレスに移ります。保存札、復習札、検定の最高点、着せ替えを、今のうちにファイルに残せます。元の記録もこのブラウザに残ります。</p>
+          <button type="button" id="move-save">ことは帖をファイルに保存</button>
+        </aside>` : ""}
       <div class="journal-shelves">
         <section><h3>保存札 <small>${saved.length} / 12</small></h3><div id="saved-slips"></div></section>
         <section><h3 id="review-title" tabindex="-1">復習札 <small>${review.length} / 8</small></h3><div id="review-slips"></div></section>
@@ -138,6 +144,12 @@ function createNotebook(terms, open) {
       } catch { report("書き出せませんでした。記録とブラウザの設定をご確認ください。"); }
     };
     book.querySelector("#import-book").onclick = () => picker.click();
+    const save = book.querySelector("#move-save");
+    if (save) save.onclick = () => {
+      book.querySelector(".transfer").open = true;
+      book.querySelector("#export-book").click();
+      info.scrollIntoView({block:"center"});
+    };
     picker.onchange = async () => {
       const file = picker.files[0];
       picker.value = "";
