@@ -80,6 +80,10 @@ ${alternates}
 <link rel="icon" href="../../assets/icons/favicon-32.png?v=2">
 <link rel="stylesheet" href="../lexicon.css">
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll("<","\\u003c")}</script>
+<link rel="stylesheet" href="../../assets/page-locale.css">
+<script defer src="../../assets/travel-copy.js"></script>
+<script defer src="../../assets/data/languages.js"></script>
+<script defer src="../../assets/page-locale.js" data-page="lexicon"></script>
 </head>
 <body id="top">
 <header><a href="${home}"><img src="../../assets/icons/apple-touch-icon.png?v=2" width="40" height="40" alt=""> <span lang="ja">京ふれーず</span></a>

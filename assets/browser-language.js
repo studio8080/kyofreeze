@@ -18,6 +18,21 @@ function meaning(key) {
   const data = window.KYO_MEANINGS;
   return data.terms[key]?.[data.languages.indexOf(language)] || "";
 }
+const pageText = () => window.KYO_PAGES[language];
+const contextFor = key => window.KYO_CONTEXT[language]?.[key] || [];
+function appendContext(target,key) {
+  const copy=pageText();
+  const [usage,example]=contextFor(key);
+  const list=target.tagName==="DL";
+  for (const [name,text] of [[copy.usage,usage],[copy.example,example]]) {
+    if(!text) continue;
+    const label=document.createElement(list?"dt":"strong");
+    const value=document.createElement(list?"dd":"p");
+    label.textContent=name;
+    value.textContent=text;
+    target.append(label,value);
+  }
+}
 function translateDetail(modal,d) {
   const body = modal.querySelector(".modal-body");
   const notes = document.createElement("details");
@@ -34,8 +49,21 @@ function translateDetail(modal,d) {
   body.querySelector(".close").setAttribute("aria-label", L.cancel);
   body.querySelector("h2").lang = "ja";
   modal.querySelector(".modal-fuda").lang="ja";
+  modal.querySelector(".modal-fuda .lead").lang=language;
   body.querySelector(".save-slip").before(gloss);
-  body.append(notes);
+  const context = document.createElement("div");
+  context.className="translated-example";
+  appendContext(context,d.k);
+  const related=notes.querySelector(".rel");
+  if(related){
+    const group=related.closest(".block");
+    group.lang=language;
+    group.querySelector(".blabel").textContent=pageText().more;
+    related.lang="ja";
+    context.append(group);
+  }
+  modal.querySelector(".modal-fuda .lead").textContent=L[d.c];
+  body.append(context,notes);
 }
 const originals = new WeakMap();
 function localizePage(){
@@ -60,6 +88,7 @@ function localizePage(){
     text.nodeValue=japanese ? originals.get(text) : value;
   }
   document.documentElement.lang=language;
+  set('meta[name="description"]',g.intro,"content");
   languageSelect.value=language;
   languageSelect.title=name;
   languageSelect.setAttribute("aria-label",g.language+" / Language");
@@ -72,6 +101,14 @@ function localizePage(){
   set("title",L.title+" | 京ふれーず");
   set("#jumpMain",g.skip);
   set(".primary-nav",L.title,"aria-label");
+  set(".site-settings-links",L.title,"aria-label");
+  set(".hero-character","Kotoha","alt");
+  set("#chips",L.search,"aria-label");
+  set(".layout-buttons",L.cards+" / "+L.list,"aria-label");
+  set(".shelves",L.list,"aria-label");
+  set("#mapCanvas",g.map,"aria-label");
+  set("#mapStopList",L.cards,"aria-label");
+  set(".quiz-name","Kotoha");
   set(".opening h1",L.title);
   set(".kicker-web","Kyoto · 142");
   set(".intro-web",g.intro);
@@ -106,13 +143,13 @@ function localizePage(){
   set(".publisher-info p","Koko Kikaku · Kyoto, Japan");
   set(".publisher-info nav a","Koko Kikaku Games & Apps ↗");
   set(".publisher-info nav a:last-child",L.support);
-  set(".publisher-info nav a:last-child","support.html#support-en","href");
+  one(".publisher-info nav a:last-child").href="support.html?lang="+language;
   set(".download strong","Kyoto Phrasebook · Android");
   const play=one(".download a");
   set(play,"Google Play ↗");
   set(play,language,"lang");
   set(play,"https://play.google.com/store/apps/details?id=com.kokokikaku.kyofreeze&hl="+language,"href");
-  set(".colophon p",L.localOnly);
+  set(".colophon p",japanese?"":pageText().nuance);
   set(".colophon a","© 2026 Koko Kikaku / Kyoto Phrasebook");
   set(".lantern p",L.title);
   for(const [i,label] of [L.title,g.guideNav,L.support].entries()){
@@ -121,13 +158,15 @@ function localizePage(){
     set(nav.querySelector("h2"),label);
   }
   for(const [file,label] of [["support",L.support],["privacy",L.privacy],["terms",L.terms]]){
-    set('.evening a[href^="'+file+'.html"]',label);
+    const link=one('.evening a[href^="'+file+'.html"]');
+    link.textContent=label;
+    link.href=file+".html?lang="+language;
   }
   for(const a of document.querySelectorAll('a[href^="guide/"]:not([href^="guide/de/"])')){
     const fragment=a.hash;
-    a.href="guide/?lang="+(japanese && !fragment ? "en" : language)+fragment;
-    a.lang=japanese && !fragment ? "en" : language;
-    set(a,fragment ? g.directions : g.guideNav);
+    a.href="guide/?lang="+language+fragment;
+    a.lang=language;
+    a.textContent=fragment ? g.directions : g.guideNav;
   }
   set(".lexicon-links summary",g.language+" · 15");
   for(const a of document.querySelectorAll('a[href^="lexicon/"]:not([hreflang])')){
@@ -135,8 +174,10 @@ function localizePage(){
     set(a,L.list+" · 142");
   }
   for(const a of document.querySelectorAll('a[href^="words/"]')){
-    a.lang="ja";
-    set(a,"日本語 · "+(a.getAttribute("href")==="words/"?"例文":"住所"));
+    a.lang=language;
+    const directory=a.getAttribute("href").split("?")[0];
+    a.href=directory+"?lang="+language;
+    set(a,japanese?"":directory==="words/"?pageText().stories:pageText().address);
   }
   document.querySelector(".home-logo span").lang="ja";
   document.querySelector("#chips").lang="ja";

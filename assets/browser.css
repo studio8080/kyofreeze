@@ -484,3 +484,11 @@ html:not(:lang(ja)) #notebook .outfits button{white-space:normal;overflow-wrap:a
 .lexicon-links summary{cursor:pointer;padding:10px 0;color:#f9d794;width:fit-content;font-weight:700}
 .lexicon-links nav{display:flex;gap:0 22px;flex-wrap:wrap}
 .lexicon-links nav a{min-height:42px}
+.translated-example{margin:20px 0 10px;line-height:1.75;overflow-wrap:anywhere}
+.translated-example strong,.quiz-feedback strong{display:block;color:#275a50;margin-top:14px}
+.translated-example p,.quiz-feedback p{margin:4px 0 12px}
+html:not(:lang(ja)) .map-panel dl{display:block;overflow-wrap:anywhere}
+html:not(:lang(ja)) .map-panel dd{margin:3px 0 12px}
+html:not(:lang(ja)) .map-panel dt{width:auto}
+html:not(:lang(ja)) .modal-body .rel{flex-wrap:wrap}
+html:not(:lang(ja)) .quiz-feedback{overflow-wrap:anywhere}

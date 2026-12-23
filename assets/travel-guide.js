@@ -68,23 +68,40 @@
     }));
   }
 
+  function localLesson(tag) {
+    const l = window.KYO_LABELS[tag], ja = tag === "ja";
+    const source = window.KYOFREEZE_LESSONS.en;
+    const vocabulary = window.KYO_MEANINGS;
+    const column = vocabulary.languages.indexOf(tag);
+    const terms = new Map(window.KYOFREEZE_TERMS.map(t => [t.k,t]));
+    const gloss = word => ja ? terms.get(word).choku : vocabulary.terms[word][column];
+    const note = word => ja ? terms.get(word).scene : window.KYO_CONTEXT[tag][word][0];
+    const extra = window.KYO_PAGES[tag];
+    const size = source.exercises.length;
+    return {
+      groups:source.groups.map(group=>group.map(([word,reading])=>[word,reading,gloss(word),note(word)])),
+      names:[l.greet,l.food,l.place,l.neighborhood],
+      intro:locales[tag].guide.phraseIntro,
+      search:l.search,placeholder:l.search,empty:l.empty,
+      practice:ja?"会話の練習":extra.practice,
+      heading:ja?"場面に合うことばを選びましょう":extra.match,
+      retry:l.retry,next:l.next,finish:l.results,correct:"✓ "+l.score,
+      results:Array.from({length:size+1},(_,i)=>l.score+" · "+i+" / "+size),
+      exercises:source.exercises.map(({options,answer},i)=>({
+        options,answer,prompt:gloss(answer),example:answer+" · "+(ja?note(answer):window.KYO_CONTEXT[tag][answer][1]),
+        wrong:"✕ → "+answer,progress:(i+1)+" / "+size
+      }))
+    };
+  }
+
   function renderLesson(language) {
-    const data = Object.hasOwn(window.KYOFREEZE_LESSONS,language) ? window.KYOFREEZE_LESSONS[language] : null;
+    const data = Object.hasOwn(window.KYOFREEZE_LESSONS,language) ? window.KYOFREEZE_LESSONS[language] : localLesson(language);
     const controls = document.getElementById("lesson-search");
     const practice = document.getElementById("conversation");
     const nav = document.getElementById("practice-link");
     controls.replaceChildren();
     practice.replaceChildren();
-    controls.hidden = practice.hidden = nav.hidden = !data;
-    if (!data) {
-      if (location.hash === "#conversation") {
-        const next = new URL(location.href);
-        next.hash = "phrases";
-        history.replaceState(history.state, "", next);
-        if (document.activeElement !== picker) document.getElementById("phrases").scrollIntoView();
-      }
-      return;
-    }
+    controls.hidden = practice.hidden = nav.hidden = false;
     nav.textContent = data.practice;
     document.querySelector('[data-copy="phraseIntro"]').textContent = data.intro;
     const input = node("input");
@@ -173,6 +190,11 @@
     renderCards(locale, language);
     renderLesson(language);
     const home="../?lang="+encodeURIComponent(language);
+    const reading=document.querySelector("#guide-more a");
+    reading.href="../words/?lang="+language;
+    reading.lang=language;
+    reading.removeAttribute("hreflang");
+    reading.textContent=language==="ja"?"例文で読む京ことば":window.KYO_PAGES[language].stories;
     document.querySelector(".brand").href=home;
     const back=document.querySelector("footer a");
     back.href=home;
