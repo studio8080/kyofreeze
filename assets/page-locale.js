@@ -118,6 +118,8 @@
     }
     nav.append(anchor(local("guide/"),g.guideNav),anchor(local("./"),l.title));
     content.append(anchor("mailto:studio@kokokikaku.com","studio@kokokikaku.com"), nav);
+    const metrics = document.getElementById("web-analytics");
+    if (metrics) content.append(metrics);
     main.replaceChildren(content);
   }
   function renderArticles(){
