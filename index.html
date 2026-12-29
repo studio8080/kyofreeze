@@ -1204,6 +1204,8 @@ html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
 </style>
 <link rel="stylesheet" href="assets/notebook.css?v=20261223-web1">
 <link rel="stylesheet" href="assets/browser.css?v=20261223-full">
+<link rel="stylesheet" href="assets/fuda-motion.css">
+<link rel="stylesheet" href="assets/miyabi.css">
 </head>
 <body>
 <a href="#dict" class="jump-main" id="jumpMain">本文へ移動</a>
@@ -1243,14 +1245,16 @@ html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
       <div class="site-width foreword">
         <div class="town"><img src="assets/travel-town.webp" alt="" width="800" height="427" fetchpriority="high"></div>
         <img src="assets/characters/kotoha-pose.webp" class="hero-character" alt="案内役のことは" width="220" height="300">
+        <div aria-hidden="true" class="hana"><i></i><i></i><i></i><i></i><i></i></div>
         <div class="opening">
           <p class="kicker-web">洛中の暮らしから　全142語</p>
           <h1>京ことば<span>辞典</span></h1>
-          <p class="intro-web">京都で耳にしたあのひと言、どんな意味どす？</p>
+          <p class="intro-web">京都で耳にした、あのひと言。<wbr>どんな意味どす？</p>
           <form id="lookup" role="search">
             <input type="search" id="q" placeholder="ことば・読み・意味・例文で検索" aria-label="京ことばを検索" autocomplete="off">
             <button type="submit" aria-label="検索結果へ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg></button>
           </form>
+          <div id="quickMatches" hidden></div>
           <div id="chips" aria-label="おすすめの検索語"></div>
         </div>
       </div>
@@ -1277,6 +1281,7 @@ html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
   </section>
   <section class="site-width map-view is-hidden" id="mapView">
     <div class="map-head">
+      <img class="map-host" alt="" src="assets/characters/kotoha-map-guide.webp" loading="lazy">
       <h2>洛中ことば地図</h2>
       <p>テーマを選び、地図の番号と同じ札を開きます。</p>
       <div class="map-walk-tools" id="mapWalkControls" aria-label="まち歩きテーマ"></div>
@@ -1316,7 +1321,7 @@ html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
           <div>
             <span class="quiz-badge">京ことばミニクイズ</span>
             <h2>はんなり<span>検定</span></h2>
-            <p>ことはが出す京ことばの「直訳」や「意訳」を選ぶ、全10問の検定です。6問正解で合格。間違えた札は「ことは帖」で復習できます。</p>
+            <p>全10問。6問正解で合格です。<br>間違えた札は「ことは帖」で復習できます。</p>
           </div>
           <div class="quiz-kotoha" aria-hidden="true">
             <img src="assets/characters/kotoha-pose.webp" alt="" loading="lazy">
@@ -1426,7 +1431,7 @@ html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
 <script src="assets/data/context.js"></script>
 <script src="assets/browser-language.js?v=20261223-full"></script>
 <script src="assets/word-search.js?v=20261229"></script>
-<script src="assets/notebook.js?v=20261223-full"></script>
+<script src="assets/notebook.js?v=20261229-miyabi"></script>
 <script>
 const CATS = {
   greet:{label:"あいさつ・語尾", seal:"礼", css:"pop-aqua"},
@@ -1847,7 +1852,7 @@ function monHTML(d, preview=false){
   const src = ILLUSTRATIONS[d.k];
   if(src){
     const thumbnail = src.replace("illustrations/", "thumbs/").replace(/\.png$/, ".webp");
-    return `<span class="mon illus"><img src="${src}" ${preview ? `srcset="${thumbnail}"` : ""} width="640" height="640" alt="" decoding="async" loading="lazy"></span>`;
+    return `<span class="mon illus${src.endsWith(".webp") ? " cutout" : ""}"><img src="${src}" ${preview ? `srcset="${thumbnail}"` : ""} width="640" height="640" alt="" decoding="async" loading="lazy"></span>`;
   }
   return `<span class="mon">${monSVG(d)}</span>`;
 }
@@ -1855,8 +1860,8 @@ function cardHTML(d){
   const lead = japanese ? "直訳" : L.meaning;
   const body = japanese ? d.choku : meaning(d.k);
   const cat=CATS[d.c];
-  return `<article class="card" style="--cc:var(--${cat.css})" data-cat="${d.c}" data-k="${encodeURIComponent(d.k)}">
-    <button class="inner" type="button" aria-label="${japanese ? d.k+'の詳細を開く' : d.k+' · '+body}">
+  return `<article class="card" style="--cc:var(--${cat.css})" data-cat="${d.c}" data-saved="${notebook.isSaved(d.k)}" data-k="${encodeURIComponent(d.k)}">
+    <button class="inner" type="button" aria-label="${notebook.isSaved(d.k)?L.saved+' · ':''}${japanese ? d.k+'の詳細を開く' : d.k+' · '+body}">
       <span class="seal"><span>${cat.seal}</span></span>
       <span class="rank">${japanese ? HANNARI[d.h].replace("レベル","") : "Lv."+d.h}</span>
       ${monHTML(d,true)}
@@ -1870,8 +1875,25 @@ function cardHTML(d){
     <button type="button" class="card-share" data-share="${encodeURIComponent(d.k)}" aria-label="${L.share} · ${d.k}" title="${L.share}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10H4v11h16V10h-2M12 15V3m-5 5 5-5 5 5"/></svg></button>
   </article>`;
 }
+const quickMatches = document.getElementById("quickMatches");
+function showMatches(list) {
+  quickMatches.replaceChildren();
+  quickMatches.hidden = !query || !list.length;
+  chipsEl.hidden = !quickMatches.hidden;
+  if (quickMatches.hidden) return;
+  for (const entry of list.slice(0, 3)) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.lang = "ja";
+    button.textContent = entry.k;
+    button.setAttribute("aria-label", entry.k+" · "+(japanese ? cleanText(entry.choku) : meaning(entry.k)));
+    button.addEventListener("click", () => openModal(entry.k));
+    quickMatches.append(button);
+  }
+}
 function render(){
   const list = matchingTerms();
+  showMatches(list);
   syncFilters(list.length);
   if(activeTab==="all" && !query) list.sort((a,b)=>priority(a)-priority(b));
   if(!list.length){
@@ -1927,6 +1949,7 @@ function openModal(k,returnTarget){
       </div>
       <div class="modal-body">
         <div class="mhead">
+          ${monHTML(d,true)}
           <h2>${d.k}</h2>
           <span class="yomi">${d.y}</span>
           <button class="close" aria-label="閉じる">✕</button>
@@ -1939,7 +1962,7 @@ function openModal(k,returnTarget){
         </div>
         <div class="block">
           <span class="blabel"><span class="bnum n2">2</span>意訳</span>
-          <div class="honne"><span class="warn">意訳</span>${d.honne}</div>
+          <div class="honne">${d.honne}</div>
         </div>
         <div class="block">
           <span class="blabel"><span class="bnum n3">3</span>なんでそう言う？</span>
@@ -1962,7 +1985,7 @@ function openModal(k,returnTarget){
   notebook.bind(modal,k);
   modal.setAttribute("aria-label",d.k);
   if(!japanese) translateDetail(modal,d);
-  document.querySelectorAll("main,header,footer,.publisher").forEach(el=>el.inert=true);
+  document.querySelectorAll("main,header,footer,.publisher,#web-metrics").forEach(el=>el.inert=true);
   modal.querySelector(".close").focus({preventScroll:true});
   modal.scrollTop=0;
   modal.querySelector(".modal-body").scrollTop=0;
@@ -1973,7 +1996,7 @@ function closeModal(){
   if(!mback.classList.contains("open")) return;
   mback.classList.remove("open");
   document.body.style.overflow="";
-  document.querySelectorAll("main,header,footer,.publisher").forEach(el=>el.inert=false);
+  document.querySelectorAll("main,header,footer,.publisher,#web-metrics").forEach(el=>el.inert=false);
   opener?.focus({preventScroll:true});
   if(scrollToOpener) opener?.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"});
   if(activeView==="notebook") {const oldId=opener?.id;notebook.show(true);if(oldId)document.getElementById(oldId)?.focus({preventScroll:true});}
@@ -2034,7 +2057,7 @@ function renderQuiz(){
     const score=quizState.score;
     const {title,phrase:message,level}=notebook.rank(score);
     quizCardEl.innerHTML=`
-      <div class="quiz-result" tabindex="-1">
+      <div class="quiz-result" tabindex="-1"><img src="assets/crafts/quiz.png" alt="" width="86" height="86">
         <div class="big">${score}/${total}</div>
         <h3>Lv.${level}　${japanese ? title : L.results}</h3>
         <p>${japanese ? message : (score>=6 ? "✓ " : "")+L.hint}</p>
@@ -2047,7 +2070,7 @@ function renderQuiz(){
     return;
   }
   const q=quizState.questions[quizState.index];
-  const progress=Math.round((quizState.index/total)*100);
+  const progress=Math.round(((quizState.index+Number(quizState.answered))/total)*100);
   quizCardEl.innerHTML=`
     <div class="quiz-top">
       <span class="quiz-step">${quizState.index+1} / ${total}</span>
@@ -2055,6 +2078,7 @@ function renderQuiz(){
     </div>
     <div class="quiz-progress" aria-hidden="true"><span style="width:${progress}%"></span></div>
     <div class="quiz-question">
+      ${quizState.answered ? monHTML(D.find(d=>d.k===q.term),true) : ""}
       <span class="mode">${L[q.category]}</span>
       <h3 tabindex="-1" lang="ja">${q.term}</h3>
       <p>${japanese ? q.prompt : q.yomi+" · "+L.ask}</p>
@@ -2194,13 +2218,24 @@ function showMapSpot(k){
     mapPanelEl.querySelector("h3").lang="ja";
   }
 }
+function showMapReading(){
+  // Keep the numbered map in view when the selected word is below the fold.
+  if(mapPanelEl.getBoundingClientRect().top > innerHeight - 250) {
+    const anchor = innerHeight < 570 ? mapPanelEl : mapCanvasEl;
+    anchor.scrollIntoView({block:"start",behavior:"instant"});
+  }
+}
 mapCanvasEl.addEventListener("click",e=>{
   const p=e.target.closest("[data-map]"); if(!p) return;
   showMapSpot(decodeURIComponent(p.dataset.map));
+  showMapReading();
 });
 mapStopList.addEventListener("click",e=>{
   const button=e.target.closest("[data-map]");
-  if(button) showMapSpot(decodeURIComponent(button.dataset.map));
+  if(button) {
+    showMapSpot(decodeURIComponent(button.dataset.map));
+    showMapReading();
+  }
 });
 mapWalkControls.addEventListener("click",e=>{
   const button=e.target.closest("[data-walk]");
@@ -2256,6 +2291,18 @@ mback.addEventListener("click",e=>{if(e.target===mback)closeModal();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
 
 const notebook=createNotebook(D,openModal);
+document.addEventListener("notebook-refresh", () => {
+  for (const card of gridEl.querySelectorAll(".card")) {
+    const key = decodeURIComponent(card.dataset.k);
+    const saved = notebook.isSaved(key);
+    if (card.dataset.saved === String(saved)) continue;
+    card.dataset.saved = String(saved);
+    const control = card.querySelector(".inner");
+    const prefix = L.saved+" · ";
+    const label = control.getAttribute("aria-label");
+    control.setAttribute("aria-label", saved ? prefix+label : label.slice(prefix.length));
+  }
+});
 /* init */
 setupLanguages();
 setView(viewFromHash(),false);

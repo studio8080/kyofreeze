@@ -96,9 +96,11 @@ function createNotebook(terms, open) {
   function refresh() {
     try { state = load(); status.textContent = ""; }
     catch { status.textContent = japanese?"ことは帖を読み込めません。元の記録は上書きしません。":L.error; }
-    document.querySelectorAll(".hero-character, .quiz-kotoha img").forEach(img => {
-      img.src = "assets/characters/kotoha-" + state.pose + ".webp";
-    });
+    const hero = document.querySelector(".hero-character");
+    const host = document.querySelector(".quiz-kotoha img");
+    hero.src = "assets/characters/kotoha-" + state.pose + ".webp";
+    host.src = "assets/characters/kotoha-" + (state.pose === "pose" ? "cheer" : state.pose) + ".webp";
+    document.dispatchEvent(new Event("notebook-refresh"));
   }
   function update(change) {
     try {
@@ -163,7 +165,7 @@ function createNotebook(terms, open) {
           <button type="button" id="move-save">ことは帖をファイルに保存</button>
         </aside>` : ""}
       ${destination ? `
-        <details class="move-book" ${!saved.length && !review.length && best === null ? "open" : ""}>
+        <details class="move-book">
           <summary>旧サイトからことは帖を引き継ぐ</summary>
           <p>以前と同じブラウザで、別タブの「新しい京ふれーずへ送る」を押してください。ここに戻って内容を確認すると、今の記録とまとめられます。</p>
           <button type="button" id="move-open">旧サイトの記録を開く ↗</button>
@@ -190,6 +192,8 @@ function createNotebook(terms, open) {
         <p role="status" id="transfer-result"></p>
       </details>
       <p class="local-note">${L.localOnly}</p>`;
+    const migration = book.querySelector("details.move-book");
+    if (migration) book.querySelector(".transfer").before(migration);
     if(!japanese){
       const put=(selector,value)=>{const el=book.querySelector(selector);if(el)el.textContent=value;};
       put(".wardrobe p",L.best+" "+(best??"—")+" / 10 · Lv."+level+" "+(level<2?L.unlock:""));
@@ -275,13 +279,28 @@ function createNotebook(terms, open) {
     };
     function shelf(selector, items, empty, reviewMode) {
       const list = book.querySelector(selector);
-      if (!items.length) list.textContent = empty;
+      if (!items.length) {
+        const link = document.createElement("button");
+        link.type = "button";
+        link.className = "start-shelf";
+        link.textContent = (reviewMode ? L.quiz : L.dict) + " →";
+        link.onclick = () => {
+          const target = document.querySelector(reviewMode ? '[data-view="quiz"]' : '[data-view="dict"]');
+          target?.click();
+          document.querySelector(reviewMode ? ".quiz-question h3, .quiz-result" : "#q")?.focus({preventScroll:true});
+        };
+        list.append(empty,link);
+      }
       items.forEach((term,i) => {
         const row = document.createElement("div");
         const button = document.createElement("button");
         button.id = (reviewMode ? "review-" : "saved-") + i;
         button.className = "ink";
         button.textContent = term + (japanese ? "" : " · "+meaning(term))+" 〉";
+        const thumb = document.createElement("span");
+        thumb.innerHTML = monHTML(terms.find(t => t.k === term), true);
+        thumb.setAttribute("aria-hidden","true");
+        button.prepend(thumb);
         button.onclick = () => open(term);
         row.append(button);
         if (reviewMode) {
@@ -324,7 +343,7 @@ function createNotebook(terms, open) {
     refresh();
     if (!book.classList.contains("is-hidden")) show(true);
   });
-  return {bind, rank, show,
+  return {bind, rank, show, isSaved: term => state.saved.includes(term),
     miss(term) { update(data => { data.review = [term,...data.review.filter(k => k !== term)].slice(0,8); }); },
     finish(score) { update(data => { data.best = Math.max(data.best ?? 0, score); }); }
   };

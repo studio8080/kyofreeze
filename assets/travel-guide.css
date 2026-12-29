@@ -10,7 +10,7 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; background: #e5f0e6 url(hero/shippou.svg); color: var(--ink); font: 1rem/1.6 system-ui, "Hiragino Kaku Gothic ProN", Meiryo, sans-serif; }
+body { margin: 0; background: linear-gradient(115deg,#e5f0eada,#fcf7ecac 73%,#fcebd877), #edf4ee url(hero/shippou.svg); color: var(--ink); font: 1rem/1.6 system-ui, "Hiragino Kaku Gothic ProN", Meiryo, sans-serif; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--green); text-underline-offset: 3px; }
 a:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid #315c75; outline-offset: 3px; }
@@ -20,15 +20,16 @@ h2 { line-height: 1.25; }
 .guide-wrap { width: min(1080px, 100% - clamp(28px, 7vw, 88px)); margin-inline: auto; }
 .skip-link { position: absolute; inset: 6px auto auto 8px; z-index: 1; padding: 8px 12px; background: var(--card); transform: translateY(-120%); }
 .skip-link:focus { transform: none; }
-.guide-header, footer.guide-wrap { background: #0b4144 url(hero/seigaiha.svg); color: #fff8e6; border-bottom: 3px solid #ce9848; }
+.guide-header { background:#fffcf6; color:#103f42; box-shadow:0 1px 0 #183e3912,0 4px 24px #62331209; }
+footer.guide-wrap { background: #0b4144 url(hero/seigaiha.svg); color: #fff8e6; }
 .guide-header a, footer.guide-wrap a { color: inherit; }
-.guide-header :focus-visible, footer.guide-wrap :focus-visible { outline-color: #ffdd99; }
+footer.guide-wrap :focus-visible { outline-color: #ffdd99; }
 .header-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; padding-block: 8px; flex-wrap: wrap; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-size: 1.125rem; font-weight: 800; text-decoration: none; }
-.brand img { border-radius: 50%; box-shadow: 0 0 0 2px #f6cf85; }
+.brand img { border-radius: 36%; }
 .language-control { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
 .language-control label { font-weight: 650; }
-.language-control select { max-width: 100%; min-height: 44px; padding: 4px 8px; color: var(--ink); background: #fffdf7; border: 1px solid #937354; border-radius: 6px; }
+.language-control select { max-width: 100%; min-height: 44px; padding: 4px 12px; color: #103f42; background: #edf2e9; border: 1px solid transparent; border-radius: 6px; }
 .guide-hero { display: grid; grid-template-columns: 1fr minmax(200px, .75fr); align-items: stretch; margin-top: clamp(22px, 5vw, 60px); background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
 .guide-intro { padding: clamp(20px, 4vw, 46px); }
 .guide-intro h1 { font: 740 clamp(1.8rem, 4.6vw, 3.5rem)/1.12 system-ui, sans-serif; letter-spacing: -.025em; overflow-wrap: anywhere; }
@@ -55,26 +56,39 @@ h2 { line-height: 1.25; }
 .guide-section .street-choice { overflow-wrap: anywhere; }
 .guide-section .street-start { max-width: 100%; padding: 0 3px; text-align: center; overflow-wrap: anywhere; }
 .guide-section .street-roads { margin-bottom: 0; }
-footer.guide-wrap { width:100%; padding:24px max(calc(50% - 540px),clamp(14px,3.5vw,44px)); border-top:3px solid #ce9848; border-bottom:0; }
+footer.guide-wrap { width:100%; padding:24px max(calc(50% - 540px),clamp(14px,3.5vw,44px)); border-top:0; border-bottom:0; }
 footer.guide-wrap a::before { content:"←"; margin-right:10px; color:#f6cf85; }
 .guide-hero, .guide-map figure, .place, .phrase, .lesson-question {
-  border-color:#ba925e; border-radius:17px; box-shadow:0 3px 0 #bc8a53,0 8px 16px #103e3310;
+  border-color:transparent; border-radius:22px; box-shadow:0 2px 4px #103e330c,0 12px 30px #103e330a;
 }
 .guide-nav a, .language-control select { border-radius:22px; }
-.guide-nav a { color:#fff8e6; background:#164e4a; border:0; padding-inline:16px; }
-.guide-hero h1, .guide-section h2 { color:#104947; }
+.guide-nav a { color:#fff8e6; background:#164e4a; border:0; padding-inline:16px; text-decoration:none; }
+.guide-hero h1, .guide-section h2 { color:#104947; text-wrap:balance; font-family:Georgia,"Yu Mincho","Hiragino Mincho ProN",serif; }
+.guide-nav a:hover { background:#a12f1e; }
+.guide-section .lesson-question { border:0; border-radius:22px; }
+.guide-header .header-inner.language-header .page-picker { color:inherit; }
 .phrase h3, .place h3 { color:#913323; }
 
 @media (max-width: 650px) {
   .guide-hero, .guide-map { grid-template-columns: 1fr; }
+  .header-inner { min-height:60px; gap:6px; }
+  .brand { gap:6px; font-size:1rem; }
+  .brand img { width:36px; height:36px; }
+  .language-control label { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+  .language-control select { width:min(42vw,155px); font-size:14px; }
+  .guide-nav a { font-size:14px; padding-inline:13px; }
   .guide-hero picture { min-height: 0; }
   .guide-hero-image { height: clamp(125px, 40vw, 230px); object-position: center 48%; }
 }
 
 .guide-nav a[hidden] { display:none }
+#guide-more a { display:inline-flex; align-items:center; min-height:44px; gap:8px; font-weight:700; text-decoration:none; }
+#guide-more a::after { content:"›"; color:#af3927; }
+#guide-more a:hover { text-decoration:underline; }
+#guide-more + .guide-section, #guide-more ~ #phrases { margin-top:18px; }
 #lesson-search input, .lesson-actions button, #conversation button {
-  min-height:44px; background:var(--card); color:var(--green); border:1px solid #967656;
-  font:inherit; font-weight:650; border-radius:8px; padding:6px 12px;
+  min-height:44px; background:var(--card); color:var(--green); border:1px solid #153d3c1f;
+  font:inherit; font-weight:650; border-radius:22px; padding:7px 15px;
 }
 #lesson-search input { width:100%; font-weight:400; background:white }
 .lesson-actions { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 }
