@@ -1,6 +1,6 @@
 main, .info-content, .info-content a, .language-header { overflow-wrap:anywhere }
 .page-picker{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin:0 0 .75rem;font:600 14px/1.5 system-ui,sans-serif;color:#235b56}
-.page-picker select{font:inherit;min-height:44px;max-width:100%;border:1px solid #b68748;border-radius:18px;background:#fffbef;color:#153d3c;padding:7px 13px;cursor:pointer}
+.page-picker select{font:inherit;min-height:44px;max-width:100%;border:1px solid #153d3c14;border-radius:24px;background:#edf2e9;color:#153d3c;padding:7px 13px;cursor:pointer}
 .page-picker select:focus-visible{outline:3px solid #cd803a;outline-offset:2px}
 .language-header{flex-wrap:wrap}
 .language-header .page-picker{margin:0;color:inherit}

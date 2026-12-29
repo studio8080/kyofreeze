@@ -1,13 +1,16 @@
 *{box-sizing:border-box}
-body{margin:0;background:#deeee4 url(../assets/hero/shippou.svg);color:#273734;font:16px/1.65 system-ui,sans-serif;overflow-wrap:anywhere}
+body{margin:0;background:linear-gradient(115deg,#e5f0eada,#fcf7ecac 73%,#fcebd877),#edf4ee url(../assets/hero/shippou.svg);color:#273734;font:16px/1.65 system-ui,sans-serif;overflow-wrap:anywhere}
 a{color:#803522;text-underline-offset:4px}
 a:focus-visible{outline:3px solid #ce8820;outline-offset:3px}
-header,footer{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px max(4%,(100vw - 1060px)/2);background:#0b4144 url(../assets/hero/seigaiha.svg);border-block:3px solid #ce9848}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px max(4%,(100vw - 1060px)/2);background:#0b4144 url(../assets/hero/seigaiha.svg);border-block:0}
 header a,footer a{color:#fff5e1;display:flex;gap:10px;align-items:center;font-weight:bold}
 header a:first-child{font:700 20px serif;text-decoration:none;flex:none}
-header img{border-radius:50%;box-shadow:0 0 0 2px #f6cf85}
+header img{border-radius:36%}
+header{background:#fffcf6;color:#103f42;box-shadow:0 1px 0 #183e3912,0 4px 24px #62331209}
+header a,body header.language-header .page-picker{color:inherit}
+h1,h2{font-family:Georgia,"Yu Mincho","Hiragino Mincho ProN",serif}
 main{max-width:1060px;width:94%;margin:24px auto 32px}
-.lead,section{background:#fffcf3;border:1px solid #bd9b64;border-radius:22px;padding:clamp(16px,3.5vw,36px);box-shadow:0 3px #bc9255;margin:25px 0;scroll-margin-top:20px}
+.lead,section{background:#fffcf3;border:0;border-radius:22px;padding:clamp(16px,3.5vw,36px);box-shadow:0 2px 4px #103e330c,0 12px 30px #103e330a;margin:25px 0;scroll-margin-top:20px}
 .lead{background:#fff2d5 url(../assets/materials/kozo-washi.jpg);background-size:384px;display:flow-root}
 .lead img{float:right;max-width:26%;object-fit:contain;height:auto}
 h1,h2{color:#164e4a;line-height:1.3;margin:0 0 12px;text-wrap:balance}
