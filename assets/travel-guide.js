@@ -68,14 +68,41 @@
     }));
   }
 
+  const prints = {
+    "おいでやす": "oideyasu",
+    "おこしやす": "okoshiyasu",
+    "おおきに": "ookini",
+    "ほな": "hona",
+    "ごめんやす": "gomen-yasu",
+    "なんぼ": "nanbo",
+    "かんにん": "kannin",
+    "おばんざい": "obanzai",
+    "おつれ": "otsure-washi",
+    "おあげさん": "oage-san",
+    "おこうこ": "okouko",
+    "おひや": "ohiya",
+    "どんつき": "dontsuki",
+    "上がる": "agaru",
+    "下る": "sagaru",
+    "西入る": "nishi-iru",
+    "東入る": "higashi-iru",
+    "先斗町": "pontocho",
+    "ねき": "neki",
+    "炊いたん": "taitan",
+    "ろおじ": "rooji",
+    "辻子": "zushi",
+    "ばったり床几": "battari-shogi",
+    "おしょらいさん": "oshoraisan"
+  };
+  const dictionary = new Map(window.KYOFREEZE_TERMS.map(t => [t.k, t]));
+
   function localLesson(tag) {
     const l = window.KYO_LABELS[tag], ja = tag === "ja";
     const source = window.KYOFREEZE_LESSONS.en;
     const vocabulary = window.KYO_MEANINGS;
     const column = vocabulary.languages.indexOf(tag);
-    const terms = new Map(window.KYOFREEZE_TERMS.map(t => [t.k,t]));
-    const gloss = word => ja ? terms.get(word).choku : vocabulary.terms[word][column];
-    const note = word => ja ? terms.get(word).scene : window.KYO_CONTEXT[tag][word][0];
+    const gloss = word => ja ? dictionary.get(word).choku.replace(/<[^>]+>/g, "") : vocabulary.terms[word][column];
+    const note = word => ja ? dictionary.get(word).why.replace(/<[^>]+>/g, "") : window.KYO_CONTEXT[tag][word][0];
     const extra = window.KYO_PAGES[tag];
     const size = source.exercises.length;
     return {
@@ -113,10 +140,16 @@
     empty.setAttribute("role","status");
     controls.append(input,filters,empty);
     let group = 0;
-    const normalize = text => text.normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toLowerCase();
+    const ja = language === "ja";
+    const translation = word => ja ? "" : window.KYO_CONTEXT[language][word][1];
+    const all = data.groups.flat();
+    const lookup = new Map(all.map(([word, roman, meaning, usage]) => {
+      const t = dictionary.get(word);
+      return [word, KyoSearch.index(word, roman + "/" + t.y, [meaning, usage, t.scene, translation(word)])];
+    }));
     function find() {
-      const query = normalize(input.value);
-      const entries = query ? data.groups.flat().filter(row=>row.some(s=>normalize(s).includes(query))) : data.groups[group];
+      const query = input.value.trim();
+      const entries = query ? KyoSearch.search(all, query, row => lookup.get(row[0])) : data.groups[group];
       Array.from(filters.children).forEach((b,i)=>b.setAttribute("aria-pressed",String(!query && i===group)));
       empty.hidden = entries.length > 0;
       phrases.replaceChildren(...entries.map(([word,roman,meaning,usage])=>{
@@ -125,7 +158,25 @@
         term.lang = "ja";
         const reading = node("p","romanization",roman);
         reading.lang = "ja-Latn";
-        item.append(term,reading,node("strong","",meaning),node("p","phrase-detail",usage));
+        const head = node("div", "phrase-head");
+        const title = node("div");
+        title.append(term, reading);
+        const art = node("img");
+        art.alt = "";
+        art.width = art.height = 72;
+        art.src = "../assets/thumbs/" + prints[word] + ".webp";
+        head.append(title, art);
+        const example = node("details", "phrase-example");
+        const summary = node("summary", "", ja ? "会話例" : window.KYO_PAGES[language].example);
+        summary.setAttribute("aria-label", summary.textContent + " · " + word);
+        const scene = node("p", "", dictionary.get(word).scene);
+        scene.lang = "ja";
+        example.append(summary, scene);
+        if (!ja) example.append(node("p", "", translation(word)));
+        const link = node("a", "", window.KYO_LABELS[language].dict + " →");
+        link.href = "../?term=" + encodeURIComponent(word) + "&lang=" + language + "#dict";
+        example.append(link);
+        item.append(head, node("strong","",meaning), node("p","phrase-detail",usage), example);
         return item;
       }));
     }
