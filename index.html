@@ -1418,13 +1418,14 @@ html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
   </div>
 </footer>
 
-<script src="assets/data/terms-data.js?v=20261214"></script>
+<script src="assets/data/terms-data.js?v=20261229"></script>
 <script src="assets/travel-copy.js"></script>
 <script src="assets/data/languages.js"></script>
 <script src="assets/data/meanings.js"></script>
 <script src="assets/data/pages.js"></script>
 <script src="assets/data/context.js"></script>
 <script src="assets/browser-language.js?v=20261223-full"></script>
+<script src="assets/word-search.js?v=20261229"></script>
 <script src="assets/notebook.js?v=20261223-full"></script>
 <script>
 const CATS = {
@@ -1607,17 +1608,20 @@ document.addEventListener("keydown",e=>{
 });
 
 /* ------- render ------- */
-function normalizeSearch(text){
-  return text.normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g,k=>String.fromCharCode(k.charCodeAt(0)-96));
-}
-function matches(d){
-  if(activeTab!=="all" && d.c!==activeTab) return false;
-  if(query){
-    const q=normalizeSearch(query);
-    const hay=normalizeSearch([d.k,d.y,d.choku,d.honne,d.why,d.scene,meaning(d.k),...(japanese?[]:contextFor(d.k))].join(" "));
-    if(!hay.includes(q)) return false;
+let indexedLanguage;
+const wordIndex = new Map();
+function matchingTerms() {
+  const scope = activeTab === "all" ? D : D.filter(t => t.c === activeTab);
+  if (!query) return scope.slice();
+  if (indexedLanguage !== language) {
+    wordIndex.clear();
+    for (const t of D) {
+      const context = japanese ? [] : contextFor(t.k);
+      wordIndex.set(t, KyoSearch.index(t.k, t.y, [t.choku, t.honne, t.why, t.scene, meaning(t.k), ...context]));
+    }
+    indexedLanguage = language;
   }
-  return true;
+  return KyoSearch.search(scope, query, t => wordIndex.get(t));
 }
 const MOTIFS = {
   "おいでやす":"gate","おこしやす":"blossom","〜してはる":"rain","おおきに":"hands","かんにんね":"bow","ほな":"path","はばかりさん":"tray","おやかまっさん":"door","ごめんやす":"knock","さいなら":"moon",
@@ -1867,7 +1871,7 @@ function cardHTML(d){
   </article>`;
 }
 function render(){
-  const list = D.filter(matches);
+  const list = matchingTerms();
   syncFilters(list.length);
   if(activeTab==="all" && !query) list.sort((a,b)=>priority(a)-priority(b));
   if(!list.length){

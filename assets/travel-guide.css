@@ -84,3 +84,14 @@ footer.guide-wrap a::before { content:"←"; margin-right:10px; color:#f6cf85; }
 .lesson-question p { margin:0 0 10px }
 #conversation button:disabled { cursor:default }
 #lesson-search input:focus-visible,.lesson-question:focus-visible { outline:3px solid #315c75; outline-offset:3px }
+
+.phrase-grid { align-items:start; grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr)) }
+.phrase { border-radius:20px }
+.phrase-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px }
+.phrase-head > div { min-width:0 }
+.phrase-head img { width:min(38%,72px); height:auto; aspect-ratio:1; object-fit:contain; border-radius:30%; background:#f8ebd6; mix-blend-mode:multiply }
+.phrase-example { margin-top:14px }
+.phrase-example summary { cursor:pointer; color:var(--green); font-weight:700; padding:10px 14px; min-height:46px; background:#e3f0e8; border-radius:18px }
+.phrase-example p { margin:10px 2px 0 }
+.phrase-example [lang=ja] { font-weight:650; color:#592f27 }
+.phrase-example a { display:inline-block; padding:10px 2px; min-height:44px }
