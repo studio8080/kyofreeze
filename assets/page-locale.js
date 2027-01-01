@@ -123,6 +123,8 @@
     main.replaceChildren(content);
   }
   function renderArticles(){
+    // The word notes are written in Japanese only; other languages use the translated usage text.
+    main.querySelector(".facts")?.remove();
     const ids = ["ookini","oideyasu","okoshiyasu","bubuzuke","you-iwanwa","hannari","dontsuki","directions"];
     const termInfo = word => window.KYO_MEANINGS.terms[word]?.[window.KYO_MEANINGS.languages.indexOf(lang)];
     const linkId = href => new URL(href).pathname.replace(/index\.html$/,"").split("/").filter(Boolean).at(-1);

@@ -1,0 +1,44 @@
+# 京ふれーず（Kyofreeze / Kyoto Phrasebook）
+
+> 京都のことば（京ことば・京都弁）142語を、直訳と会話での意味から引ける辞典。洛中の地図、京都の住所の読み方クイズ、旅行者向けの15言語ガイドがあります。ブラウザで無料で読めます。運営はここ企画（https://kokokikaku.com/）。
+>
+> A dictionary of 142 Kyoto dialect words and expressions. Each entry separates the literal meaning from what the speaker usually means, with an example line. Free to read in a browser, in 15 languages. Made by Koko Kikaku, Kyoto.
+
+会話の例は一例で、響きは人や場面によって変わります。
+
+## 京ことばの解説（日本語）
+- [京ことばの読み物](https://kyofreeze.kokokikaku.com/words/)
+- [おおきに](https://kyofreeze.kokokikaku.com/words/ookini/): ほんまに助かりました、感謝してます。
+- [おいでやす](https://kyofreeze.kokokikaku.com/words/oideyasu/): ようこそ、まずはくつろいでおくれやす。
+- [おこしやす](https://kyofreeze.kokokikaku.com/words/okoshiyasu/): わざわざ遠いとこ、よう来てくれはりました。
+- [ぶぶ漬けでもどうどす](https://kyofreeze.kokokikaku.com/words/bubuzuke/): もてなしはこれでおしまい。そろそろお帰りやす。
+- [よう言わんわ](https://kyofreeze.kokokikaku.com/words/you-iwanwa/): よくそんな図々しいこと言えるね。呆れたわ。
+- [はんなり](https://kyofreeze.kokokikaku.com/words/hannari/): 上品で明るく、華やかやのに落ち着いてる様子。
+- [どんつき](https://kyofreeze.kokokikaku.com/words/dontsuki/): 道の一番奥まで行ったところ。
+- [京都の住所の読み方](https://kyofreeze.kokokikaku.com/words/directions/): 上がる＝北、下る＝南、東入る＝東、西入る＝西
+
+## 全142語の一覧 / Full word list
+- [日本語](https://kyofreeze.kokokikaku.com/lexicon/ja/)
+- [English](https://kyofreeze.kokokikaku.com/lexicon/en/)
+- [한국어](https://kyofreeze.kokokikaku.com/lexicon/ko/)
+- [简体中文](https://kyofreeze.kokokikaku.com/lexicon/zh-Hans/)
+- [繁體中文](https://kyofreeze.kokokikaku.com/lexicon/zh-Hant/)
+- [Español](https://kyofreeze.kokokikaku.com/lexicon/es/)
+- [Français](https://kyofreeze.kokokikaku.com/lexicon/fr/)
+- [Deutsch](https://kyofreeze.kokokikaku.com/lexicon/de/)
+- [Italiano](https://kyofreeze.kokokikaku.com/lexicon/it/)
+- [Português (BR)](https://kyofreeze.kokokikaku.com/lexicon/pt-BR/)
+- [Nederlands](https://kyofreeze.kokokikaku.com/lexicon/nl/)
+- [Polski](https://kyofreeze.kokokikaku.com/lexicon/pl/)
+- [Bahasa Indonesia](https://kyofreeze.kokokikaku.com/lexicon/id/)
+- [Tiếng Việt](https://kyofreeze.kokokikaku.com/lexicon/vi/)
+- [ไทย](https://kyofreeze.kokokikaku.com/lexicon/th/)
+
+## 旅行者向け / For travellers
+- [Kyoto travel phrasebook](https://kyofreeze.kokokikaku.com/guide/)
+- [Kyoto-Dialekt für deine Reise](https://kyofreeze.kokokikaku.com/guide/de/)
+
+## アプリ / App
+- [Web version](https://kyofreeze.kokokikaku.com/)
+- [Android version on Google Play](https://play.google.com/store/apps/details?id=com.kokokikaku.kyofreeze)
+- [サポート / Support](https://kyofreeze.kokokikaku.com/support.html)

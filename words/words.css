@@ -26,3 +26,8 @@ nav a:hover{background:#ffebcb;text-decoration:underline}
 small{display:block;line-height:1.6}
 main>a[href$="#quiz"]{background:#164e4a;color:#fff8e6;padding:9px 14px;border-radius:22px;text-decoration:none}
 :focus-visible{outline:3px solid #196560;outline-offset:4px}
+.facts{margin:1rem 0 .4rem}
+.facts div{display:grid;grid-template-columns:8.5em 1fr;gap:.2em 1em;padding:.55em 0;border-top:1px solid #163f3926}
+.facts dt{color:#104947;font-weight:700}
+.facts dd{margin:0}
+@media(max-width:520px){.facts div{grid-template-columns:1fr}}

@@ -61,7 +61,7 @@ for(const lang of langs){
     return `<div><dt><a href="${home}&amp;term=${encodeURIComponent(k)}#dict" lang="ja">${esc(k)}</a> <small lang="ja-Latn">${esc(y)}</small></dt><dd>${esc(gloss)}</dd></div>`;
   }
   const sections=categories.map(c=>`<section id="${c}"><h2>${esc(l[c])}</h2><dl>\n${terms.filter(t=>t.c===c).map(entry).join("\n")}\n</dl></section>`).join("\n");
-  const title=l.title+" · "+count+" | 京ふれーず";
+  const title=lang==="ja" ? "京ことば（京都弁）一覧｜"+count+"語の意味と読み方 | 京ふれーず" : l.title+" · "+count+" | 京ふれーず";
   const description=descriptions[lang].replace("{n}",count);
   const schema={"@context":"https://schema.org","@type":"DefinedTermSet",name:l.title,url:url(lang),inLanguage:lang,description,
     publisher:{"@type":"Organization",name:"ここ企画",url:"https://kokokikaku.com/"}};
