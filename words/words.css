@@ -31,3 +31,4 @@ main>a[href$="#quiz"]{background:#164e4a;color:#fff8e6;padding:9px 14px;border-r
 .facts dt{color:#104947;font-weight:700}
 .facts dd{margin:0}
 @media(max-width:520px){.facts div{grid-template-columns:1fr}}
+.word-art{display:block;width:100%;height:auto;border-radius:12px;margin:0 0 20px}

@@ -71,13 +71,16 @@ for(const lang of langs){
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="${url(lang)}">
 ${alternates}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url(lang)}">
-<meta property="og:image" content="${domain}/assets/travel-town.webp">
-<link rel="icon" href="../../assets/icons/favicon-32.png?v=2">
+<meta property="og:image" content="${domain}/assets/share/kyoto-town.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
 <link rel="stylesheet" href="../lexicon.css">
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll("<","\\u003c")}</script>
 <link rel="stylesheet" href="../../assets/page-locale.css">
