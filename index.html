@@ -1363,7 +1363,7 @@ html[data-reading="large"] .card .line .txt{display:block;font-size:16px}
     <button style="padding:10px" type="button" data-choice="off">停止する / Turn off</button>
   </details>
 </section>
-<script defer src="assets/measure.js"></script>
+<script defer src="assets/measure.js?v=20270102-ask"></script>
 <footer class="evening">
   <div class="site-width">
     <div class="foot-columns">
@@ -1985,7 +1985,7 @@ function openModal(k,returnTarget){
   notebook.bind(modal,k);
   modal.setAttribute("aria-label",d.k);
   if(!japanese) translateDetail(modal,d);
-  document.querySelectorAll("main,header,footer,.publisher,#web-metrics").forEach(el=>el.inert=true);
+  document.querySelectorAll("main,header,footer,.publisher,#web-metrics,#web-question").forEach(el=>el.inert=true);
   modal.querySelector(".close").focus({preventScroll:true});
   modal.scrollTop=0;
   modal.querySelector(".modal-body").scrollTop=0;
@@ -1996,7 +1996,7 @@ function closeModal(){
   if(!mback.classList.contains("open")) return;
   mback.classList.remove("open");
   document.body.style.overflow="";
-  document.querySelectorAll("main,header,footer,.publisher,#web-metrics").forEach(el=>el.inert=false);
+  document.querySelectorAll("main,header,footer,.publisher,#web-metrics,#web-question").forEach(el=>el.inert=false);
   opener?.focus({preventScroll:true});
   if(scrollToOpener) opener?.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"});
   if(activeView==="notebook") {const oldId=opener?.id;notebook.show(true);if(oldId)document.getElementById(oldId)?.focus({preventScroll:true});}
