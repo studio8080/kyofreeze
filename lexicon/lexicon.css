@@ -20,7 +20,7 @@ nav a,.lead a{background:#164e4a;color:#fff9ea;display:inline-block;padding:9px 
 nav a:hover,.lead a:hover,nav [aria-current]{background:#983e29}
 dl{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin:0}
 dl div{border-top:1px dotted #b99a67;padding-top:10px}
-dt a{font:700 19px/1.6 serif}
+dt a,dt b{font:700 19px/1.6 serif}
 small{color:#664d38;margin-left:4px}
 dd{margin:4px 0 0}
 @media(max-width:670px){dl{grid-template-columns:1fr}header a,footer a{font-size:13px}header a:first-child{font-size:16px}}

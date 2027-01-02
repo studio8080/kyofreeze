@@ -18,21 +18,21 @@
 - [京都の住所の読み方](https://kyofreeze.kokokikaku.com/words/directions/): 上がる＝北、下る＝南、東入る＝東、西入る＝西
 
 ## 全142語の一覧 / Full word list
-- [日本語](https://kyofreeze.kokokikaku.com/lexicon/ja/)
-- [English](https://kyofreeze.kokokikaku.com/lexicon/en/)
-- [한국어](https://kyofreeze.kokokikaku.com/lexicon/ko/)
-- [简体中文](https://kyofreeze.kokokikaku.com/lexicon/zh-Hans/)
-- [繁體中文](https://kyofreeze.kokokikaku.com/lexicon/zh-Hant/)
-- [Español](https://kyofreeze.kokokikaku.com/lexicon/es/)
-- [Français](https://kyofreeze.kokokikaku.com/lexicon/fr/)
-- [Deutsch](https://kyofreeze.kokokikaku.com/lexicon/de/)
-- [Italiano](https://kyofreeze.kokokikaku.com/lexicon/it/)
-- [Português (BR)](https://kyofreeze.kokokikaku.com/lexicon/pt-BR/)
-- [Nederlands](https://kyofreeze.kokokikaku.com/lexicon/nl/)
-- [Polski](https://kyofreeze.kokokikaku.com/lexicon/pl/)
-- [Bahasa Indonesia](https://kyofreeze.kokokikaku.com/lexicon/id/)
-- [Tiếng Việt](https://kyofreeze.kokokikaku.com/lexicon/vi/)
-- [ไทย](https://kyofreeze.kokokikaku.com/lexicon/th/)
+- [日本語](https://kyofreeze.kokokikaku.com/lexicon/ja/): 京ことば142語の意味と読み方
+- [English](https://kyofreeze.kokokikaku.com/lexicon/en/): 142 Kyoto dialect (Kyoto-ben) words with readings and meanings, 10 travel phrases, and how to read Kyoto addresses
+- [한국어](https://kyofreeze.kokokikaku.com/lexicon/ko/): 교토 사투리 142개 단어의 발음과 뜻, 여행 표현 10개, 교토 주소 읽는 법
+- [简体中文](https://kyofreeze.kokokikaku.com/lexicon/zh-Hans/): 京都方言142条的读音与释义、10个旅行用语、看懂京都地址的方法
+- [繁體中文](https://kyofreeze.kokokikaku.com/lexicon/zh-Hant/): 京都方言142則的讀音與釋義、10個旅行用語、看懂京都地址的方法
+- [Español](https://kyofreeze.kokokikaku.com/lexicon/es/): 142 palabras del dialecto de Kioto, 10 expresiones para viajar y cómo leer las direcciones
+- [Français](https://kyofreeze.kokokikaku.com/lexicon/fr/): 142 mots du dialecte de Kyoto, 10 expressions pour le voyage et la lecture des adresses
+- [Deutsch](https://kyofreeze.kokokikaku.com/lexicon/de/): 142 Ausdrücke im Kyoto-Dialekt, 10 Wendungen für die Reise und wie man Adressen in Kyoto liest
+- [Italiano](https://kyofreeze.kokokikaku.com/lexicon/it/): 142 parole del dialetto di Kyoto, 10 espressioni per il viaggio e come leggere gli indirizzi
+- [Português (BR)](https://kyofreeze.kokokikaku.com/lexicon/pt-BR/): 142 palavras do dialeto de Quioto, 10 expressões para viagem e como ler os endereços
+- [Nederlands](https://kyofreeze.kokokikaku.com/lexicon/nl/): 142 woorden uit het Kyoto-dialect, 10 uitdrukkingen voor op reis en hoe je adressen leest
+- [Polski](https://kyofreeze.kokokikaku.com/lexicon/pl/): 142 słowa i zwroty z dialektu Kioto, 10 zwrotów na podróż i czytanie adresów
+- [Bahasa Indonesia](https://kyofreeze.kokokikaku.com/lexicon/id/): 142 kata dialek Kyoto, 10 ungkapan untuk perjalanan, dan cara membaca alamat
+- [Tiếng Việt](https://kyofreeze.kokokikaku.com/lexicon/vi/): 142 từ phương ngữ Kyoto, 10 câu nói khi du lịch và cách đọc địa chỉ
+- [ไทย](https://kyofreeze.kokokikaku.com/lexicon/th/): คำภาษาถิ่นเกียวโต 142 คำ สำนวนท่องเที่ยว 10 คำ และวิธีอ่านที่อยู่ในเกียวโต
 
 ## 旅行者向け / For travellers
 - [Kyoto travel phrasebook](https://kyofreeze.kokokikaku.com/guide/)
